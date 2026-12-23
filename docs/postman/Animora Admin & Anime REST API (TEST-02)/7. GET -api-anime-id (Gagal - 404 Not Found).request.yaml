@@ -1,0 +1,5 @@
+$kind: http-request
+name: 7. GET /api/anime/:id (Gagal - 404 Not Found)
+url: "{{baseUrl}}/api/anime/anime-tidak-ada-999"
+method: GET
+order: 8000

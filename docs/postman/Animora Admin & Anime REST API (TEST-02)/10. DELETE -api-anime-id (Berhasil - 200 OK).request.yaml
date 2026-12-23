@@ -1,0 +1,5 @@
+$kind: http-request
+name: 10. DELETE /api/anime/:id (Berhasil - 200 OK)
+url: "{{baseUrl}}/api/anime/anime-8"
+method: DELETE
+order: 11000

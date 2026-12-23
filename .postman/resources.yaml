@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 682f3744-bdaa-4a25-8725-4f26a5b00c2f
+
+localResources:
+  collections:
+    - ../docs/postman/Animora Admin & Anime REST API (TEST-02)
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../docs/postman/Animora Admin & Anime REST API (TEST-02): a7f2c901-2026-4anim-b001-animora00001

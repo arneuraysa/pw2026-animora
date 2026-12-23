@@ -1,0 +1,14 @@
+$kind: http-request
+name: 8. PATCH /api/anime/:id (Berhasil - 200 OK)
+url: "{{baseUrl}}/api/anime/{{animeId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "score": 9.35,
+      "episodes": 28
+    }
+order: 9000

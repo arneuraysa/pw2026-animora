@@ -1,0 +1,5 @@
+$kind: http-request
+name: 6. GET /api/anime/:id (Berhasil - 200 OK)
+url: "{{baseUrl}}/api/anime/{{animeId}}"
+method: GET
+order: 7000

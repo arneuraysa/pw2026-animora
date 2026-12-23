@@ -1,0 +1,5 @@
+$kind: collection
+description: Koleksi pengujian REST API Animora (GET, POST, PATCH, DELETE) beserta skenario berhasil dan skenario gagal.
+variables:
+  baseUrl: http://localhost:3000
+  animeId: anime-1

@@ -8,10 +8,6 @@ import {
 } from "@/lib/admin-anime-store";
 import type { AdminAnimeInput } from "@/types/admin";
 
-/**
- * GET /api/anime
- * Mengambil daftar anime dengan filter opsional (q, genre, status, page, limit).
- */
 export async function GET(request: NextRequest) {
     const { searchParams } = request.nextUrl;
     const q = searchParams.get("q") ?? undefined;
@@ -24,10 +20,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(result, { status: 200 });
 }
 
-/**
- * POST /api/anime
- * Menambahkan anime baru (khusus role ADMIN, dengan validasi server-side).
- */
 export async function POST(request: NextRequest) {
     const session = await getServerSession();
     if (!session) {

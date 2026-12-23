@@ -1,0 +1,14 @@
+$kind: http-request
+name: 0. POST /api/auth/login (Login Admin untuk Cookie Session)
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@animora.id",
+      "password": "admin123"
+    }
+order: 1000

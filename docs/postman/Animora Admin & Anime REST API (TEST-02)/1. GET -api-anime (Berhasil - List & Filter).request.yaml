@@ -1,0 +1,9 @@
+$kind: http-request
+name: 1. GET /api/anime (Berhasil - List & Filter)
+url: "{{baseUrl}}/api/anime?q=frieren&page=1&limit=10"
+method: GET
+queryParams:
+  q: frieren
+  page: "1"
+  limit: "10"
+order: 2000

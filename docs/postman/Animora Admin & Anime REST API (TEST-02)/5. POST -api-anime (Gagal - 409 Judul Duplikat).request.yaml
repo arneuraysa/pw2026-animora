@@ -1,0 +1,18 @@
+$kind: http-request
+name: 5. POST /api/anime (Gagal - 409 Judul Duplikat)
+url: "{{baseUrl}}/api/anime"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Sousou no Frieren",
+      "synopsis": "Percobaan menambah anime dengan judul yang sudah terdaftar di database.",
+      "type": "TV",
+      "status": "Finished Airing",
+      "imageUrl": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+      "genreIds": ["10"]
+    }
+order: 6000

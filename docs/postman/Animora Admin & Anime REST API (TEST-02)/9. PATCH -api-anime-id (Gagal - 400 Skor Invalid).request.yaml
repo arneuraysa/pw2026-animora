@@ -1,0 +1,13 @@
+$kind: http-request
+name: 9. PATCH /api/anime/:id (Gagal - 400 Skor Invalid)
+url: "{{baseUrl}}/api/anime/{{animeId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "score": 15
+    }
+order: 10000

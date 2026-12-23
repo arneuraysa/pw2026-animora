@@ -1,0 +1,18 @@
+$kind: http-request
+name: 4. POST /api/anime (Gagal - 400 Validasi Kosong/Invalid)
+url: "{{baseUrl}}/api/anime"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "A",
+      "synopsis": "pendek",
+      "type": "INVALID",
+      "status": "Finished Airing",
+      "imageUrl": "bukan-url",
+      "genreIds": []
+    }
+order: 5000

@@ -1,0 +1,24 @@
+$kind: http-request
+name: 3. POST /api/anime (Berhasil - 201 Created)
+url: "{{baseUrl}}/api/anime"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Bocchi the Rock!",
+      "titleEnglish": "Bocchi the Rock!",
+      "synopsis": "Hitori Gotoh adalah gadis pemalu yang bercita-cita membentuk band dan belajar bermain gitar sendirian di lemari.",
+      "type": "TV",
+      "status": "Finished Airing",
+      "episodes": 12,
+      "score": 8.78,
+      "season": "fall",
+      "year": 2022,
+      "studio": "CloverWorks",
+      "imageUrl": "https://cdn.myanimelist.net/images/anime/1448/127956l.jpg",
+      "genreIds": ["4", "36"]
+    }
+order: 4000
