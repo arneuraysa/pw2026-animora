@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
-import type { Anime, JikanListResponse } from "@/Types/anime";
+import type { Anime, JikanListResponse } from "@/types/anime";
 import { useDebounce } from "@/hooks/useDebounce";
 import LiveSearchDropdown from "./LiveSearchDropdown";
 

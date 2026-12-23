@@ -10,7 +10,7 @@ import {
     Star,
     Tv,
 } from "lucide-react";
-import type { Anime } from "@/Types/anime";
+import type { Anime } from "@/types/anime";
 
 interface AnimeDetailHeroProps {
     anime: Anime;

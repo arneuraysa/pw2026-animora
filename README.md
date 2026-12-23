@@ -1,4 +1,3 @@
-
 # Animora
 
 Platform Watchlist Anime

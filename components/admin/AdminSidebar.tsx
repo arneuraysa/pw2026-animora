@@ -1,0 +1,191 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+    ArrowLeft,
+    Film,
+    LayoutDashboard,
+    LogOut,
+    Menu,
+    Play,
+    PlusCircle,
+    ShieldCheck,
+    Tags,
+    Users,
+    X,
+} from "lucide-react";
+import type { SessionUser } from "@/lib/auth-guard";
+
+const adminNavItems = [
+    {
+        label: "Dashboard",
+        href: "/admin/dashboard",
+        icon: LayoutDashboard,
+    },
+    {
+        label: "Kelola Anime",
+        href: "/admin/anime",
+        icon: Film,
+    },
+    {
+        label: "Tambah Anime",
+        href: "/admin/anime/create",
+        icon: PlusCircle,
+    },
+    {
+        label: "Genre",
+        href: "/admin/genres",
+        icon: Tags,
+    },
+    {
+        label: "Pengguna",
+        href: "/admin/users",
+        icon: Users,
+    },
+];
+
+export default function AdminSidebar({ user }: { user: SessionUser }) {
+    const pathname = usePathname();
+    const router = useRouter();
+    const [mobileOpen, setMobileOpen] = useState(false);
+
+    async function handleLogout() {
+        await fetch("/api/auth/logout", { method: "POST" });
+        setMobileOpen(false);
+        router.push("/login");
+        router.refresh();
+    }
+
+    const renderNav = (onNavigate?: () => void) => (
+        <div className="flex h-full flex-col justify-between p-4">
+            <div className="space-y-6">
+                {/* Brand */}
+                <Link
+                    href="/admin/dashboard"
+                    onClick={onNavigate}
+                    className="flex items-center gap-2.5 px-2"
+                >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
+                        <Play className="h-4 w-4 fill-current" />
+                    </span>
+                    <div>
+                        <p className="text-base font-bold tracking-tight text-white">
+                            Animora
+                        </p>
+                        <p className="text-[11px] font-medium text-blue-400">
+                            Admin Panel
+                        </p>
+                    </div>
+                </Link>
+
+                {/* Role badge */}
+                <div className="rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2.5 text-xs text-blue-300">
+                    <div className="flex items-center gap-2 font-semibold">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-blue-400" />
+                        <span className="truncate">{user.name}</span>
+                    </div>
+                    <p className="mt-0.5 truncate pl-6 text-[11px] text-slate-400">
+                        {user.email}
+                    </p>
+                </div>
+
+                {/* Menu */}
+                <nav className="space-y-1">
+                    {adminNavItems.map((item) => {
+                        const Icon = item.icon;
+                        const isActive =
+                            item.href === "/admin/anime"
+                                ? pathname === "/admin/anime" ||
+                                  (pathname.startsWith("/admin/anime/") &&
+                                      pathname !== "/admin/anime/create")
+                                : pathname === item.href;
+
+                        return (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={onNavigate}
+                                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                                    isActive
+                                        ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                                        : "text-slate-300 hover:bg-white/10 hover:text-white"
+                                }`}
+                            >
+                                <Icon className="h-4 w-4 shrink-0" />
+                                {item.label}
+                            </Link>
+                        );
+                    })}
+                </nav>
+            </div>
+
+            <div className="space-y-1 border-t border-white/10 pt-4">
+                <Link
+                    href="/"
+                    onClick={onNavigate}
+                    className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-white/10 hover:text-white"
+                >
+                    <ArrowLeft className="h-4 w-4" />
+                    Kembali ke Publik
+                </Link>
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-red-400 transition hover:bg-red-500/15 hover:text-red-300"
+                >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                </button>
+            </div>
+        </div>
+    );
+
+    return (
+        <>
+            {/* Mobile Topbar */}
+            <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#080d1a]/95 px-4 py-3 backdrop-blur-md lg:hidden">
+                <Link href="/admin/dashboard" className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                    </span>
+                    <span className="text-sm font-bold text-white">
+                        Animora Admin
+                    </span>
+                </Link>
+
+                <button
+                    type="button"
+                    onClick={() => setMobileOpen((prev) => !prev)}
+                    aria-label="Toggle menu admin"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+                >
+                    {mobileOpen ? (
+                        <X className="h-5 w-5" />
+                    ) : (
+                        <Menu className="h-5 w-5" />
+                    )}
+                </button>
+            </div>
+
+            {/* Mobile Drawer */}
+            {mobileOpen && (
+                <div className="fixed inset-0 z-50 flex lg:hidden">
+                    <div
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+                        onClick={() => setMobileOpen(false)}
+                    />
+                    <aside className="relative z-10 w-64 border-r border-white/10 bg-[#0d1426]">
+                        {renderNav(() => setMobileOpen(false))}
+                    </aside>
+                </div>
+            )}
+
+            {/* Desktop Sidebar */}
+            <aside className="hidden w-64 shrink-0 border-r border-white/10 bg-[#0d1426] lg:block">
+                <div className="sticky top-0 h-screen">{renderNav()}</div>
+            </aside>
+        </>
+    );
+}

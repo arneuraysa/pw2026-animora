@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Loader2, Star } from "lucide-react";
-import type { Anime } from "@/Types/anime";
+import type { Anime } from "@/types/anime";
 
 interface LiveSearchDropdownProps {
     results: Anime[];

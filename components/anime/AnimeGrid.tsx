@@ -1,4 +1,4 @@
-import type { Anime } from "@/Types/anime";
+import type { Anime } from "@/types/anime";
 import AnimeCard from "./AnimeCard";
 
 interface AnimeGridProps {

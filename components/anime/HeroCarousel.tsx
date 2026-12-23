@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bookmark, Play, Sparkles } from "lucide-react";
-import type { Anime } from "@/Types/anime";
+import type { Anime } from "@/types/anime";
 
 interface HeroCarouselProps {
     animes: Anime[];

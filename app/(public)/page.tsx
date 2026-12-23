@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Anime, JikanListResponse } from "@/Types/anime";
+import type { Anime, JikanListResponse } from "@/types/anime";
 import HeroCarousel from "@/components/anime/HeroCarousel";
 import SearchBar from "@/components/anime/SearchBar";
 import TrendingSection from "@/components/anime/TrendingSection";

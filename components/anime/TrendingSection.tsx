@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Flame } from "lucide-react";
-import type { Anime } from "@/Types/anime";
+import type { Anime } from "@/types/anime";
 import AnimeGrid from "./AnimeGrid";
 
 interface TrendingSectionProps {

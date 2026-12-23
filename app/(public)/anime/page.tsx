@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
-import type { Anime, JikanListResponse, JikanPagination } from "@/Types/anime";
+import type { Anime, JikanListResponse, JikanPagination } from "@/types/anime";
 import SearchBar from "@/components/anime/SearchBar";
 import GenreFilter from "@/components/anime/GenreFilter";
 import AnimeGrid from "@/components/anime/AnimeGrid";
