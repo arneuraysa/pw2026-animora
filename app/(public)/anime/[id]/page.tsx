@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { SearchX } from "lucide-react";
-import type { Anime, JikanDetailResponse } from "@/Types/anime";
+import type { Anime, JikanDetailResponse } from "@/types/anime";
 import AnimeDetailHero from "@/components/anime/AnimeDetailHero";
 
 export default function AnimeDetailPage() {

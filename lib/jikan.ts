@@ -3,7 +3,7 @@ import type {
     JikanDetailResponse,
     JikanGenre,
     JikanListResponse,
-} from "@/Types/anime";
+} from "@/types/anime";
 
 const BASE_URL = "https://api.jikan.moe/v4";
 
