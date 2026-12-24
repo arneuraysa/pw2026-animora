@@ -110,7 +110,7 @@ function LoginFormContent() {
                         </div>
 
                         <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                            Animora
+                            AniMora
                         </span>
                     </Link>
                 </header>
@@ -145,7 +145,7 @@ function LoginFormContent() {
                             >
                                 Temukan anime favoritmu, simpan ke watchlist,
                                 dan nikmati setiap perjalanan menontonmu
-                                bersama Animora.
+                                bersama AniMora.
                             </p>
 
                             <div className="mt-10 flex items-center gap-3 text-sm text-white/90">
@@ -167,7 +167,7 @@ function LoginFormContent() {
                                 </p>
 
                                 <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-2xl lg:text-3xl">
-                                    Welcome to Animora
+                                    Welcome to AniMora
                                 </h2>
 
                                 <p className="mt-2 text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
@@ -339,7 +339,7 @@ function LoginFormContent() {
 
                 {/* FOOTER */}
                 <footer className="mt-2 hidden items-center justify-between text-xs text-white/70 sm:flex">
-                    <span>© 2026 Animora</span>
+                    <span>© 2026 AniMora</span>
                     <span>Made for anime lovers.</span>
                 </footer>
             </div>

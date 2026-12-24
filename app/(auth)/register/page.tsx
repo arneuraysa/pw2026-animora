@@ -98,7 +98,7 @@ export default function RegisterPage() {
                         </div>
 
                         <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                            Animora
+                            AniMora
                         </span>
                     </Link>
                 </header>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                                 style={{ width: "360px", maxWidth: "100%" }}
                                 className="mt-12 text-base leading-8 text-white drop-shadow-md"
                             >
-                                Buat akun Animora dan mulai perjalananmu
+                                Buat akun AniMora dan mulai perjalananmu
                                 menjelajahi dunia anime, menyimpan favorit,
                                 serta mencatat setiap cerita yang kamu tonton.
                             </p>
@@ -160,7 +160,7 @@ export default function RegisterPage() {
                                 </h2>
 
                                 <p className="mt-1.5 text-xs leading-5 text-slate-200 sm:text-xs md:mt-1.5 lg:mt-3 lg:text-sm lg:leading-6">
-                                    Bergabung dan mulai perjalanan anime-mu bersama Animora.
+                                    Bergabung dan mulai perjalanan anime-mu bersama AniMora.
                                 </p>
                             </div>
 
@@ -392,7 +392,7 @@ export default function RegisterPage() {
 
                 {/* FOOTER */}
                 <footer className="mt-2 hidden items-center justify-between text-xs text-white/70 sm:flex">
-                    <span>© 2026 Animora</span>
+                    <span>© 2026 AniMora</span>
                     <span>Made for anime lovers.</span>
                 </footer>
             </div>
