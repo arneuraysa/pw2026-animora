@@ -81,7 +81,7 @@ export default function Navbar() {
                         <Play className="h-4 w-4 fill-current" />
                     </span>
                     <span className="text-lg font-bold tracking-tight text-white">
-                        Animora
+                        AniMora
                     </span>
                 </Link>
 
