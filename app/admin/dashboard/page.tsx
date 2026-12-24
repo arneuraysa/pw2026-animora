@@ -10,8 +10,6 @@ import {
 } from "lucide-react";
 import { getAdminDashboardStats } from "@/lib/admin-anime-store";
 
-export const dynamic = "force-dynamic";
-
 export default function AdminDashboardPage() {
     const stats = getAdminDashboardStats();
     const maxGenreCount = Math.max(
