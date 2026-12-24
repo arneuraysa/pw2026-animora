@@ -320,7 +320,7 @@ function LoginFormContent() {
                             <p className="mt-6 text-center text-sm text-slate-200 sm:mt-8">
                                 Belum punya akun?{" "}
                                 <Link
-                                    href="/auth/register"
+                                    href="/register"
                                     className="font-semibold text-blue-300 transition hover:text-blue-200"
                                 >
                                     Daftar sekarang
