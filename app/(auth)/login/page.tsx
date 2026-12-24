@@ -160,7 +160,7 @@ function LoginFormContent() {
                     </section>
 
                     {/* LOGIN CARD */}
-                    <section className="mx-auto w-full max-w-[420px] md:max-w-[520px] lg:mx-0 lg:ml-auto lg:w-[calc(48%+38px)] lg:max-w-[678px] lg:shrink-0">
+                    <section className="mx-auto w-full max-w-[430px] md:max-w-[530px] lg:mx-0 lg:ml-auto lg:w-[calc(48%+86px)] lg:max-w-[726px] lg:-ml-[38px] lg:shrink-0">
 
                         <div className="rounded-3xl border border-white/15 bg-[#142238]/95 p-5 shadow-2xl shadow-black/25 backdrop-blur-md sm:p-7 md:border-white/25 md:bg-[#142238]/50 md:p-10">
 
