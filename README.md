@@ -22,6 +22,3 @@ Proyek ini dikembangkan untuk memenuhi Tugas Besar Praktikum Web.
 | Tanggal | Anggota | Tool | Untuk apa | File / fitur |
 |---|---|---|---|---|
 | 2026-12-24 | Dzaky | Gemini | Validasi field input & pesan error | `lib/admin-anime-store.ts` |
-| 2026-12-24 | Farrel | Gemini | Perancangan skema & relasi Prisma sesuai `types/admin.ts` | `prisma/schema.prisma` |
-| 2026-12-24 | Farrel | Gemini | Singleton Prisma Client untuk koneksi PostgreSQL di Next.js | `lib/prisma.ts` |
-| 2026-12-24 | Farrel | Gemini | Script seed 10 genre dan 12 data anime beserta relasi many-to-many | `prisma/seed.ts` |
