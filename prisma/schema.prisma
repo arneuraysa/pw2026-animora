@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum WatchStatus {
+  PLAN_TO_WATCH
+  WATCHING
+  COMPLETED
+  DROPPED
+}
+
+// Placeholder relasi ke Better Auth.
+// Koordinasikan dengan Arneu untuk melengkapi model Session, Account, Verification
+// serta field bawaan sesuai versi better-auth yang terpasang (^1.7.32).
+model User {
+  id            String      @id
+  name          String
+  email         String      @unique
+  emailVerified Boolean     @default(false)
+  image         String?
+  role          String      @default("user")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  watchlists    Watchlist[]
+  ratings       Rating[]
+
+  @@map("user")
+}
+
+model Anime {
+  id           String       @id @default(cuid())
+  malId        Int?         @unique
+  title        String       @unique
+  titleEnglish String?
+  synopsis     String
+  type         String       @default("TV")
+  episodes     Int?
+  status       String       @default("Finished Airing")
+  score        Float?
+  season       String?
+  year         Int?
+  imageUrl     String
+  studio       String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  genres       AnimeGenre[]
+  watchlists   Watchlist[]
+  ratings      Rating[]
+
+  @@map("animes")
+}
+
+model Genre {
+  id     String       @id @default(cuid())
+  name   String       @unique
+  slug   String       @unique
+
+  animes AnimeGenre[]
+
+  @@map("genres")
+}
+
+model AnimeGenre {
+  animeId String
+  genreId String
+
+  anime   Anime @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([animeId, genreId])
+  @@map("anime_genres")
+}
+
+model Watchlist {
+  id        String      @id @default(cuid())
+  userId    String
+  animeId   String
+  status    WatchStatus @default(PLAN_TO_WATCH)
+  progress  Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  anime     Anime       @relation(fields: [animeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, animeId])
+  @@map("watchlists")
+}
+
+model Rating {
+  id        String   @id @default(cuid())
+  userId    String
+  animeId   String
+  score     Int
+  review    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  anime     Anime    @relation(fields: [animeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, animeId])
+  @@map("ratings")
+}
