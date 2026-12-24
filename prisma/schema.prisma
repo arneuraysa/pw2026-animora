@@ -15,9 +15,6 @@ enum WatchStatus {
   DROPPED
 }
 
-// Placeholder relasi ke Better Auth.
-// Koordinasikan dengan Arneu untuk melengkapi model Session, Account, Verification
-// serta field bawaan sesuai versi better-auth yang terpasang (^1.7.32).
 model User {
   id            String      @id
   name          String
