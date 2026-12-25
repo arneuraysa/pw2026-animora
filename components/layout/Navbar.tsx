@@ -17,6 +17,7 @@ import {
     User,
 } from "lucide-react";
 import type { SessionUser } from "@/lib/auth-guard";
+import { authClient } from "@/lib/auth-client";
 
 const navItems = [
     { label: "Home", href: "/", icon: Home },
@@ -34,17 +35,27 @@ export default function Navbar() {
 
     useEffect(() => {
         let active = true;
+
         async function loadSession() {
             try {
-                const res = await fetch("/api/auth/me", { cache: "no-store" });
+                const res = await fetch("/api/auth/me", {
+                    cache: "no-store",
+                });
+
                 if (!res.ok) return;
-                const json = (await res.json()) as { user: SessionUser | null };
+
+                const json = (await res.json()) as {
+                    user: SessionUser | null;
+                };
+
                 if (active) setUser(json.user);
             } catch {
                 // ignore network error
             }
         }
+
         loadSession();
+
         return () => {
             active = false;
         };
@@ -59,13 +70,21 @@ export default function Navbar() {
                 setMenuOpen(false);
             }
         }
+
         document.addEventListener("mousedown", handleClickOutside);
+
         return () =>
             document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
     async function handleLogout() {
-        await fetch("/api/auth/logout", { method: "POST" });
+        const { error } = await authClient.signOut();
+
+        if (error) {
+            console.error("Logout gagal:", error.message);
+            return;
+        }
+
         setUser(null);
         setMenuOpen(false);
         router.push("/login");

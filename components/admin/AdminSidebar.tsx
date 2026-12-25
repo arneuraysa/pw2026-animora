@@ -17,6 +17,7 @@ import {
     X,
 } from "lucide-react";
 import type { SessionUser } from "@/lib/auth-guard";
+import { authClient } from "@/lib/auth-client";
 
 const adminNavItems = [
     {
@@ -52,7 +53,13 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
     const [mobileOpen, setMobileOpen] = useState(false);
 
     async function handleLogout() {
-        await fetch("/api/auth/logout", { method: "POST" });
+        const { error } = await authClient.signOut();
+
+        if (error) {
+            console.error("Logout gagal:", error.message);
+            return;
+        }
+
         setMobileOpen(false);
         router.push("/login");
         router.refresh();
