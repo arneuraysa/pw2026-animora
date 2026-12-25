@@ -12,6 +12,7 @@ import {
     Mail,
     Play,
 } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 function LoginFormContent() {
     const router = useRouter();
@@ -37,23 +38,24 @@ function LoginFormContent() {
         setError(null);
 
         try {
-            const res = await fetch("/api/auth/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, password }),
-            });
+            const { data, error: signInError } =
+                await authClient.signIn.email({
+                    email: email.trim(),
+                    password,
+                });
 
-            const json = (await res.json()) as {
-                message?: string;
-                user?: { role: "admin" | "user" };
-            };
-
-            if (!res.ok || !json.user) {
-                setError(json.message ?? "Email atau password tidak sesuai.");
+            if (signInError) {
+                setError(
+                    signInError.message || "Email atau password tidak sesuai."
+                );
                 return;
             }
 
-            if (json.user.role === "admin") {
+            const userRole = (
+                data?.user as { role?: string } | undefined
+            )?.role;
+
+            if (userRole === "admin") {
                 const target = redirectParam?.startsWith("/admin")
                     ? redirectParam
                     : "/admin/dashboard";
@@ -64,8 +66,12 @@ function LoginFormContent() {
             }
 
             router.refresh();
-        } catch {
-            setError("Terjadi kesalahan jaringan. Silakan coba lagi.");
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Terjadi kesalahan saat masuk. Silakan coba lagi."
+            );
         } finally {
             setLoading(false);
         }

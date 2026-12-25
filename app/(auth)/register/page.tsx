@@ -12,6 +12,7 @@ import {
     Play,
     UserRound,
 } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 export default function RegisterPage() {
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -48,10 +49,25 @@ export default function RegisterPage() {
         setLoading(true);
 
         try {
-            // Integrasi API register akan ditambahkan
-            // setelah sistem autentikasi selesai disiapkan.
+            const { error: signUpError } = await authClient.signUp.email({
+                name: name.trim(),
+                email: email.trim(),
+                password,
+            });
+
+            if (signUpError) {
+                setError(
+                    signUpError.message || "Pendaftaran gagal. Silakan coba lagi."
+                );
+                return;
+            }
+
+            window.location.href = "/";
+        } catch (err) {
             setError(
-                "Pendaftaran akun belum tersedia. Silakan coba lagi setelah sistem autentikasi diaktifkan."
+                err instanceof Error
+                    ? err.message
+                    : "Terjadi kesalahan saat membuat akun."
             );
         } finally {
             setLoading(false);
