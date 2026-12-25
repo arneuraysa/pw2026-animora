@@ -62,7 +62,7 @@ export default function RegisterPage() {
                 return;
             }
 
-            window.location.href = "/";
+            window.location.href = "/login?registered=true";
         } catch (err) {
             setError(
                 err instanceof Error
