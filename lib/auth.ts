@@ -14,6 +14,14 @@ export const auth = betterAuth({
         minPasswordLength: 8,
     },
 
+    // Login menggunakan akun Google
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+        },
+    },
+
     user: {
         additionalFields: {
             role: {
