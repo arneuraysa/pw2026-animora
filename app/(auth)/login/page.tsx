@@ -25,6 +25,11 @@ function LoginFormContent() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState<string | null>(
+        searchParams.get("registered") === "true"
+            ? "Akun berhasil dibuat. Silakan masuk dengan akun kamu."
+            : null
+    );
 
     useEffect(() => {
         if (videoRef.current) {
@@ -36,6 +41,7 @@ function LoginFormContent() {
         e.preventDefault();
         setLoading(true);
         setError(null);
+        setSuccess(null);
 
         try {
             const { data, error: signInError } =
@@ -180,6 +186,16 @@ function LoginFormContent() {
                                     Masuk dan temukan kembali semua anime yang kamu sukai.
                                 </p>
                             </div>
+
+                            {/* SUCCESS MESSAGE */}
+                            {success && (
+                                <div
+                                    role="status"
+                                    className="mb-3 rounded-xl border border-green-500/30 bg-green-500/15 px-3 py-2 text-xs leading-5 text-green-200 md:mb-3 lg:mb-4 lg:px-4 lg:py-3 lg:text-sm"
+                                >
+                                    {success}
+                                </div>
+                            )}
 
                             {/* ERROR MESSAGE */}
                             {error && (
