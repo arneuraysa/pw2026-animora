@@ -8,10 +8,6 @@ export const metadata: Metadata = {
     description: "Panel admin untuk mengelola katalog anime dan genre Animora.",
 };
 
-/**
- * Layout khusus area /admin dengan proteksi role ADMIN di sisi server.
- * User yang belum login diarahkan ke /login; user non-admin ditolak ke /.
- */
 export default async function AdminLayout({
     children,
 }: {

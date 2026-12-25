@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
     ArrowLeft,
     Eye,
@@ -15,6 +16,7 @@ import {
 import { authClient } from "@/lib/auth-client";
 
 export default function RegisterPage() {
+    const router = useRouter();
     const videoRef = useRef<HTMLVideoElement>(null);
 
     const [name, setName] = useState("");
@@ -62,7 +64,7 @@ export default function RegisterPage() {
                 return;
             }
 
-            window.location.href = "/login?registered=true";
+            router.push("/login?registered=true");
         } catch (err) {
             setError(
                 err instanceof Error

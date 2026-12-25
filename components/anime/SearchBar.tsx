@@ -25,8 +25,6 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
     useEffect(() => {
         const trimmed = debouncedQuery.trim();
         if (trimmed.length < 2) {
-            setResults([]);
-            setIsLoading(false);
             return;
         }
 
@@ -90,8 +88,13 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
                     type="text"
                     value={query}
                     onChange={(e) => {
-                        setQuery(e.target.value);
+                        const nextValue = e.target.value;
+                        setQuery(nextValue);
                         setIsOpen(true);
+                        if (nextValue.trim().length < 2) {
+                            setResults([]);
+                            setIsLoading(false);
+                        }
                     }}
                     onFocus={() => setIsOpen(true)}
                     placeholder="Cari anime favoritmu..."
@@ -103,6 +106,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
                         onClick={() => {
                             setQuery("");
                             setResults([]);
+                            setIsLoading(false);
                         }}
                         aria-label="Hapus pencarian"
                         className="rounded-full p-1 text-slate-400 hover:bg-white/10 hover:text-white"

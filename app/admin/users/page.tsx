@@ -1,6 +1,40 @@
-import { ShieldAlert, Users } from "lucide-react";
+import { Users } from "lucide-react";
+import AdminUsersManager, {
+    type AdminUserItem,
+} from "@/components/admin/AdminUsersManager";
+import { getServerSession } from "@/lib/auth-guard";
+import { prisma } from "@/lib/prisma";
 
-export default function AdminUsersPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminUsersPage() {
+    const [session, users] = await Promise.all([
+        getServerSession(),
+        prisma.user.findMany({
+            orderBy: { createdAt: "desc" },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                emailVerified: true,
+                image: true,
+                role: true,
+                createdAt: true,
+                _count: {
+                    select: {
+                        watchlists: true,
+                        ratings: true,
+                    },
+                },
+            },
+        }),
+    ]);
+
+    const initialUsers: AdminUserItem[] = users.map((user) => ({
+        ...user,
+        createdAt: user.createdAt.toISOString(),
+    }));
+
     return (
         <div className="space-y-6">
             <div className="flex items-center gap-3">
@@ -12,37 +46,16 @@ export default function AdminUsersPage() {
                         Manajemen Pengguna
                     </h1>
                     <p className="text-sm text-slate-400">
-                        Daftar akun dan hak akses role (admin / user) pada platform
-                        Animora.
+                        Daftar akun dan hak akses role (admin / user) pada
+                        platform Animora.
                     </p>
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-6">
-                <div className="flex items-start gap-3">
-                    <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-                    <div className="space-y-1 text-sm">
-                        <p className="font-semibold text-amber-300">
-                            Menunggu Integrasi Database & Better Auth
-                        </p>
-                        <p className="text-slate-300">
-                            Halaman ini akan menampilkan daftar pengguna dari tabel{" "}
-                            <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs text-white">
-                                User
-                            </code>{" "}
-                            setelah branch{" "}
-                            <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs text-white">
-                                feature/database
-                            </code>{" "}
-                            dan{" "}
-                            <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs text-white">
-                                feature/auth-layout
-                            </code>{" "}
-                            digabungkan.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            <AdminUsersManager
+                initialUsers={initialUsers}
+                currentUserId={session?.id ?? ""}
+            />
         </div>
     );
 }
