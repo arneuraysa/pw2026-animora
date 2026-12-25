@@ -11,6 +11,7 @@ import {
     Tv,
 } from "lucide-react";
 import type { Anime } from "@/types/anime";
+import AnimeWatchlistActions from "@/components/watchlist/AnimeWatchlistActions";
 
 interface AnimeDetailHeroProps {
     anime: Anime;
@@ -169,6 +170,8 @@ export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
                     </div>
                 </div>
             </section>
+
+            <AnimeWatchlistActions anime={anime} />
 
             <section className="rounded-3xl border border-white/10 bg-[#0d1426] p-6 sm:p-8">
                 <h2 className="mb-3 text-xl font-bold text-white">Sinopsis</h2>
