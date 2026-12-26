@@ -86,6 +86,7 @@ npm run dev
 Buka `http://localhost:3000` di browser.
 
 ## AI Log
+
 | Tanggal | Anggota | Tool | Untuk apa | File / fitur |
 |---|---|---|---|---|
 | 2026-12-24 | Dzaky | Gemini | Validasi field input & pesan error | `lib/admin-anime-store.ts` |
@@ -98,8 +99,16 @@ Buka `http://localhost:3000` di browser.
 | 2026-12-25 | Dzaky | Gemini | Perbaikan error ESLint `set-state-in-effect` dan warning navigasi register | `components/anime/SearchBar.tsx`, `app/(auth)/register/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Integrasi Login Google dengan Better Auth | `lib/auth.ts`, `app/(auth)/login/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Konfigurasi Google OAuth dan environment variable | `.env.example` |
+| 2026-12-25 | Raflitya | Gemini | Definisi tipe data serta helper Prisma untuk watchlist pribadi, rating anime, dan sinkronisasi data Jikan | `types/watchlist.ts`, `lib/watchlist.ts` |
+| 2026-12-25 | Raflitya | Gemini | REST API endpoint watchlist (`GET`, `POST`, `PATCH`, `DELETE`) dan rating (`GET`, `POST`, `DELETE`) dengan proteksi session & kepemilikan user | `app/api/watchlist/route.ts`, `app/api/watchlist/[id]/route.ts`, `app/api/ratings/route.ts` |
+| 2026-12-25 | Raflitya | Gemini | Halaman watchlist pribadi terproteksi di server beserta tampilan loading dan error boundary | `app/(user)/layout.tsx`, `app/(user)/watchlist/page.tsx`, `app/(user)/watchlist/loading.tsx`, `app/(user)/watchlist/error.tsx` |
+| 2026-12-25 | Raflitya | Gemini | Komponen UI manajemen watchlist (filter status, progres episode, rating & ulasan, konfirmasi hapus) dan integrasi ke halaman detail anime | `components/watchlist/WatchlistManager.tsx`, `components/watchlist/WatchlistCard.tsx`, `components/watchlist/AnimeWatchlistActions.tsx`, `components/anime/AnimeDetailHero.tsx` |
 | 2026-12-27 | Farrel | Gemini | Penyusunan XML ERD draw.io final (9 tabel termasuk Better Auth) dan pembaruan dokumentasi setup DB | `docs/erd.png`, `README.md` |
 | 2026-12-27 | Farrel | Gemini | Pembuatan skrip pengujian relasi many-to-many, unique constraint, dan cascade | `prisma/verify-relations.ts` |
+| 2026-12-27 | Banyu | Gemini | Konfigurasi domain AniList, tipe data, migrasi API ke AniList GraphQL, dan fallback lokal | `next.config.ts`, `types/anime.ts`, `lib/constants.ts`, `lib/fallback-anime.ts`, `lib/jikan.ts` |
+| 2026-12-27 | Banyu | Gemini | Proxy endpoint katalog publik dan live search (AbortController & navigasi keyboard) | `app/api/catalog/route.ts`, `app/api/catalog/[id]/route.ts`, `components/anime/SearchBar.tsx`, `components/anime/LiveSearchDropdown.tsx` |
+| 2026-12-27 | Banyu | Gemini | Perbaikan beranda, filter katalog, detail anime, error state, dan fallback gambar | `app/(public)/page.tsx`, `app/(public)/anime/page.tsx`, `app/(public)/anime/[id]/page.tsx`, `components/anime/GenreFilter.tsx`, `components/anime/SeasonSection.tsx`, `components/anime/AnimeCard.tsx`, `components/anime/AnimeGrid.tsx`, `components/anime/AnimeDetailHero.tsx` |
+| 2026-12-27 | Banyu | Gemini | Peningkatan HeroCarousel, menu mobile Navbar, dan pembaruan halaman About & Footer | `app/layout.tsx`, `components/anime/HeroCarousel.tsx`, `components/layout/Navbar.tsx`, `components/layout/Footer.tsx`, `app/(public)/about/page.tsx` |
 
 ## Fitur Eksplorasi yang Diklaim
 - Login menggunakan Google melalui Google OAuth.
