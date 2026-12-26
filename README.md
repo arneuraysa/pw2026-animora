@@ -17,10 +17,9 @@ Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi 
 ## Akun Demo
 - **Admin** : [Email demo] / [Password demo]
 - **User** : [Email demo] / [Password demo]
-*Akun khusus demonstrasi, bukan password pribadi anggota.*
 
 ## ERD
-
+- **On Progress**
 
 ## Tech Stack & API Publik
 
