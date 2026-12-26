@@ -46,8 +46,21 @@ export interface Anime {
     synopsis: string | null;
     season: string | null;
     year: number | null;
+    banner_image?: string | null;
     genres: JikanGenre[];
     studios: JikanStudio[];
+}
+
+export type CatalogSortOption = "popularity" | "score" | "trending" | "year";
+
+export interface CatalogListResponse<T> extends JikanListResponse<T> {
+    source?: "anilist" | "fallback";
+    message?: string;
+}
+
+export interface CatalogDetailResponse<T> extends JikanDetailResponse<T> {
+    source?: "anilist" | "fallback";
+    message?: string;
 }
 
 export interface JikanPagination {
