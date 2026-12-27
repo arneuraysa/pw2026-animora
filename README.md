@@ -19,7 +19,14 @@ Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi 
 - **User** : [Email demo] / [Password demo]
 
 ## ERD
-- **On Progress**
+
+![ERD Animora](docs/erd.png)
+
+Struktur database PostgreSQL (Supabase) dikelola menggunakan Prisma v6 (`prisma/schema.prisma`) dan terdiri dari 9 tabel:
+- **Better Auth:** `user`, `session`, `account`, dan `verification` (standalone, tanpa foreign key).
+- **Fitur Animora:** `animes`, `genres`, `anime_genres` (tabel penghubung *many-to-many*), `watchlists`, dan `ratings` (dengan enum `WatchStatus`: `PLAN_TO_WATCH`, `WATCHING`, `COMPLETED`, `DROPPED`).
+
+Seluruh relasi memakai `ON DELETE CASCADE`, dengan *unique constraint* pada `user.email`, `session.token`, `animes.title`, `animes.malId`, `genres.name`, `genres.slug`, `(userId, animeId)` pada `watchlists` dan `ratings`, serta *composite primary key* `(animeId, genreId)` pada `anime_genres`. Tabel internal `_prisma_migrations` sengaja tidak ditampilkan di ERD.
 
 ## Tech Stack & API Publik
 
@@ -42,7 +49,7 @@ Dokumentasi: https://docs.api.jikan.moe/
 ## Cara Menjalankan di Lokal
 1. Clone repository dan masuk ke folder proyek.
 ```bash
-git clone https://github.com/arneuraysa/pw2026-animora.git
+git clone [https://github.com/arneuraysa/pw2026-animora.git](https://github.com/arneuraysa/pw2026-animora.git)
 cd pw2026-animora
 ```
 2. Install package yang dibutuhkan.
@@ -53,14 +60,24 @@ npm install
 ```bash
 cp .env.example .env
 ```
+*(Windows CMD: `copy .env.example .env`)*
+
 4. Generate Prisma Client.
 ```bash
 npx prisma generate
 ```
-5. Jalankan migration dan seed database.
+5. Jika menggunakan **database Supabase bersama** milik tim, cukup cek status migrasi (jangan jalankan `migrate dev` / `db push` / `db reset` sendiri):
 ```bash
-npx prisma migrate dev
+npx prisma migrate status
+```
+Jika membuat **database PostgreSQL baru** di lokal/Supabase sendiri, jalankan migration dan seed:
+```bash
+npx prisma migrate deploy
 npx prisma db seed
+```
+*(Opsional)* Verifikasi relasi tabel, *unique constraint*, dan `onDelete: Cascade` tanpa meninggalkan data uji:
+```bash
+npx tsx --env-file=.env prisma/verify-relations.ts
 ```
 6. Jalankan aplikasi.
 ```bash
@@ -81,6 +98,8 @@ Buka `http://localhost:3000` di browser.
 | 2026-12-25 | Dzaky | Gemini | Perbaikan error ESLint `set-state-in-effect` dan warning navigasi register | `components/anime/SearchBar.tsx`, `app/(auth)/register/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Integrasi Login Google dengan Better Auth | `lib/auth.ts`, `app/(auth)/login/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Konfigurasi Google OAuth dan environment variable | `.env.example` |
+| 2026-12-27 | Farrel | Gemini | Penyusunan XML ERD draw.io final (9 tabel termasuk Better Auth) dan pembaruan dokumentasi setup DB | `docs/erd.png`, `README.md` |
+| 2026-12-27 | Farrel | Gemini | Pembuatan skrip pengujian relasi many-to-many, unique constraint, dan cascade | `prisma/verify-relations.ts` |
 
 ## Fitur Eksplorasi yang Diklaim
 - Login menggunakan Google melalui Google OAuth.
