@@ -12,9 +12,11 @@ import {
     LayoutDashboard,
     LogIn,
     LogOut,
+    Menu,
     Play,
     Search,
     User,
+    X,
 } from "lucide-react";
 import type { SessionUser } from "@/lib/auth-guard";
 import { authClient } from "@/lib/auth-client";
@@ -31,6 +33,7 @@ export default function Navbar() {
     const router = useRouter();
     const [user, setUser] = useState<SessionUser | null>(null);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -87,6 +90,7 @@ export default function Navbar() {
 
         setUser(null);
         setMenuOpen(false);
+        setMobileMenuOpen(false);
         router.push("/login");
         router.refresh();
     }
@@ -211,8 +215,55 @@ export default function Navbar() {
                             )}
                         </div>
                     )}
+
+                    <button
+                        type="button"
+                        onClick={() => setMobileMenuOpen((prev) => !prev)}
+                        aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+                        aria-expanded={mobileMenuOpen}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white md:hidden"
+                    >
+                        {mobileMenuOpen ? (
+                            <X className="h-4 w-4" />
+                        ) : (
+                            <Menu className="h-4 w-4" />
+                        )}
+                    </button>
                 </div>
             </div>
+
+            {mobileMenuOpen && (
+                <nav
+                    aria-label="Navigasi mobile"
+                    className="border-t border-white/10 bg-[#080d1a]/95 px-4 py-3 backdrop-blur-md md:hidden"
+                >
+                    <div className="mx-auto flex max-w-7xl flex-col gap-1">
+                        {navItems.map((item) => {
+                            const Icon = item.icon;
+                            const isActive =
+                                item.href === "/"
+                                    ? pathname === "/"
+                                    : pathname.startsWith(item.href);
+
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                                        isActive
+                                            ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
+                                            : "text-slate-300 hover:bg-white/10 hover:text-white"
+                                    }`}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </nav>
+            )}
         </header>
     );
 }

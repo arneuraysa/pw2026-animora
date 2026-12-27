@@ -1,3 +1,4 @@
+import { SearchX } from "lucide-react";
 import type { Anime } from "@/types/anime";
 import AnimeCard from "./AnimeCard";
 
@@ -12,8 +13,9 @@ export default function AnimeGrid({
 }: AnimeGridProps) {
     if (!animes.length) {
         return (
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-12 text-center text-sm text-slate-400">
-                {emptyMessage}
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/5 px-6 py-12 text-center">
+                <SearchX className="h-8 w-8 text-slate-500" />
+                <p className="text-sm text-slate-400">{emptyMessage}</p>
             </div>
         );
     }

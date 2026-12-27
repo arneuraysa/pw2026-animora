@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,11 +21,15 @@ interface AnimeDetailHeroProps {
 }
 
 export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
+    const [posterError, setPosterError] = useState(false);
+    const [bannerError, setBannerError] = useState(false);
+
     const imageUrl =
         anime.images?.webp?.large_image_url ||
         anime.images?.jpg?.large_image_url ||
         anime.images?.jpg?.image_url;
 
+    const backdropUrl = anime.banner_image || imageUrl;
     const title = anime.title_english || anime.title;
 
     return (
@@ -36,27 +43,35 @@ export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
             </Link>
 
             <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0d1426] p-6 sm:p-8">
-                <div className="absolute inset-0 opacity-20">
-                    <Image
-                        src={imageUrl}
-                        alt={title}
-                        fill
-                        sizes="100vw"
-                        className="object-cover blur-2xl"
-                    />
-                </div>
+                {backdropUrl && !bannerError && (
+                    <div className="absolute inset-0 opacity-25">
+                        <Image
+                            src={backdropUrl}
+                            alt={title}
+                            fill
+                            sizes="100vw"
+                            className="object-cover blur-xl"
+                            onError={() => setBannerError(true)}
+                        />
+                    </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/75 to-[#080d1a]/60" />
 
                 <div className="relative z-10 flex flex-col gap-8 md:flex-row">
-                    <div className="relative mx-auto aspect-[2/3] w-52 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl md:mx-0 md:w-64">
-                        <Image
-                            src={imageUrl}
-                            alt={title}
-                            fill
-                            priority
-                            sizes="(max-width: 768px) 208px, 256px"
-                            className="object-cover"
-                        />
+                    <div className="relative mx-auto flex aspect-[2/3] w-52 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl md:mx-0 md:w-64">
+                        {imageUrl && !posterError ? (
+                            <Image
+                                src={imageUrl}
+                                alt={title}
+                                fill
+                                priority
+                                sizes="(max-width: 768px) 208px, 256px"
+                                className="object-cover"
+                                onError={() => setPosterError(true)}
+                            />
+                        ) : (
+                            <Film className="h-12 w-12 text-slate-600" />
+                        )}
                     </div>
 
                     <div className="flex flex-1 flex-col justify-center">
@@ -87,7 +102,7 @@ export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
                             </p>
                         )}
 
-                        <div className="mt-5 flex flex-wrap gap-4 text-sm text-slate-300">
+                        <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-300">
                             <div className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
                                 <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                                 <span className="font-bold text-white">
@@ -95,7 +110,7 @@ export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
                                 </span>
                                 {anime.scored_by && (
                                     <span className="text-xs text-slate-400">
-                                        ({anime.scored_by.toLocaleString("id-ID")} votes)
+                                        ({anime.scored_by.toLocaleString("id-ID")} fans)
                                     </span>
                                 )}
                             </div>
@@ -163,7 +178,7 @@ export default function AnimeDetailHero({ anime }: AnimeDetailHeroProps) {
                                     className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
                                 >
                                     <Film className="h-4 w-4" />
-                                    Lihat di MyAnimeList
+                                    Lihat Sumber Anime
                                 </a>
                             )}
                         </div>
