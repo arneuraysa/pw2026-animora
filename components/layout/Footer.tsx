@@ -6,15 +6,17 @@ export default function Footer() {
         <footer className="border-t border-white/10 bg-[#060a14] text-slate-400">
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row lg:px-8">
                 {/* Brand */}
-                <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-                        <Play className="h-4 w-4 fill-current" />
-                    </span>
+                <Link href="/" className="flex items-center gap-3">
+                    <img
+                        src="/images/Logo_Animora.PNG"
+                        alt="Logo Animora"
+                        className="h-9 w-9 rounded-xl object-contain"
+                    />
                     <div>
                         <p className="text-sm font-bold text-white">Animora</p>
                         <p className="text-xs text-slate-400">Find. Watch. Track. Enjoy.</p>
                     </div>
-                </div>
+                </Link>
 
                 {/* Links */}
                 <div className="flex flex-wrap items-center justify-center gap-4 text-xs">

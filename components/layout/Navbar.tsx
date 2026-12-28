@@ -121,11 +121,10 @@ export default function Navbar() {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
-                                    isActive
+                                className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${isActive
                                         ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
                                         : "text-slate-300 hover:bg-white/10 hover:text-white"
-                                }`}
+                                    }`}
                             >
                                 <Icon className="h-4 w-4" />
                                 {item.label}
@@ -178,11 +177,10 @@ export default function Navbar() {
                                             {user.email}
                                         </p>
                                         <span
-                                            className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                                                user.role === "admin"
+                                            className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${user.role === "admin"
                                                     ? "bg-blue-600/20 text-blue-400"
                                                     : "bg-white/10 text-slate-300"
-                                            }`}
+                                                }`}
                                         >
                                             Role: {user.role}
                                         </span>
@@ -250,11 +248,10 @@ export default function Navbar() {
                                     key={item.href}
                                     href={item.href}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-                                        isActive
+                                    className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition ${isActive
                                             ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
                                             : "text-slate-300 hover:bg-white/10 hover:text-white"
-                                    }`}
+                                        }`}
                                 >
                                     <Icon className="h-4 w-4" />
                                     {item.label}
