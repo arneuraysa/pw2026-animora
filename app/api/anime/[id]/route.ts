@@ -18,7 +18,7 @@ type RouteContext = {
  */
 export async function GET(_request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
-    const anime = getAdminAnimeById(id);
+    const anime = await getAdminAnimeById(id);
 
     if (!anime) {
         return NextResponse.json(
@@ -73,7 +73,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     try {
-        const updated = updateAdminAnime(id, validation.data);
+        const updated = await updateAdminAnime(id, validation.data);
         return NextResponse.json(
             {
                 message: "Data anime berhasil diperbarui.",
@@ -117,7 +117,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
 
     try {
-        const deleted = deleteAdminAnime(id);
+        const deleted = await deleteAdminAnime(id);
         return NextResponse.json(
             {
                 message: `Anime "${deleted.title}" berhasil dihapus.`,

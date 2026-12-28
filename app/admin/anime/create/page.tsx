@@ -4,8 +4,8 @@ import AnimeForm from "@/components/admin/AnimeForm";
 
 export const dynamic = "force-dynamic";
 
-export default function CreateAnimePage() {
-    const genres = listAdminGenres();
+export default async function CreateAnimePage() {
+    const genres = await listAdminGenres();
 
     return (
         <div className="space-y-6">

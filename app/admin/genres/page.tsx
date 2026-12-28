@@ -4,8 +4,8 @@ import { listAdminGenres } from "@/lib/admin-anime-store";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminGenresPage() {
-    const genres = listAdminGenres();
+export default async function AdminGenresPage() {
+    const genres = await listAdminGenres();
 
     return (
         <div className="space-y-6">
