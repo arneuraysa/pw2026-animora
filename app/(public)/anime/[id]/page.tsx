@@ -1,140 +1,77 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
-import Link from "next/link";
-import { AlertCircle, Info, RotateCcw, SearchX } from "lucide-react";
-import type { Anime, CatalogDetailResponse } from "@/types/anime";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Info } from "lucide-react";
 import AnimeDetailHero from "@/components/anime/AnimeDetailHero";
+import { fetchAnimeDetailById } from "@/lib/jikan";
 
-export default function AnimeDetailPage() {
-    const params = useParams<{ id: string }>();
-    const id = params?.id;
+interface AnimeDetailPageProps {
+    params: Promise<{ id: string }>;
+}
 
-    const [anime, setAnime] = useState<Anime | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [notFound, setNotFound] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [notice, setNotice] = useState<string | null>(null);
-    const [reloadKey, setReloadKey] = useState(0);
+export async function generateMetadata({
+    params,
+}: AnimeDetailPageProps): Promise<Metadata> {
+    const { id } = await params;
+    const numericId = Number(id);
 
-    useEffect(() => {
-        if (!id) return;
-        const controller = new AbortController();
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+        return {
+            title: "Anime Tidak Ditemukan | Animora",
+            description: "Detail anime tidak ditemukan di katalog Animora.",
+        };
+    }
 
-        async function loadDetail() {
-            setLoading(true);
-            setNotFound(false);
-            setError(null);
-            setNotice(null);
-            try {
-                const res = await fetch(`/api/catalog/${encodeURIComponent(id)}`, {
-                    signal: controller.signal,
-                });
-                if (res.status === 404 || res.status === 400) {
-                    setNotFound(true);
-                    return;
-                }
-                if (!res.ok) {
-                    setError(
-                        "Gagal memuat detail anime dari server. Silakan coba lagi."
-                    );
-                    return;
-                }
-                const json = (await res.json()) as CatalogDetailResponse<Anime>;
-                setAnime(json.data);
-                if (json.source === "fallback" && json.message) {
-                    setNotice(json.message);
-                }
-            } catch (err) {
-                if ((err as Error).name !== "AbortError") {
-                    setError(
-                        "Koneksi terputus saat mengambil detail anime. Silakan coba lagi."
-                    );
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
+    try {
+        const result = await fetchAnimeDetailById(numericId);
+        if (!result) {
+            return {
+                title: "Anime Tidak Ditemukan | Animora",
+                description: "Detail anime tidak ditemukan di katalog Animora.",
+            };
         }
 
-        loadDetail();
-        return () => controller.abort();
-    }, [id, reloadKey]);
+        const title = result.data.title_english || result.data.title;
+        return {
+            title: `${title} | Animora`,
+            description:
+                result.data.synopsis?.slice(0, 155) ||
+                `Informasi lengkap, skor, dan watchlist untuk ${title} di Animora.`,
+        };
+    } catch {
+        return {
+            title: "Detail Anime | Animora",
+            description: "Detail informasi anime di katalog Animora.",
+        };
+    }
+}
 
-    if (loading) {
-        return (
-            <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-                <div className="h-5 w-44 animate-pulse rounded bg-white/10" />
-                <div className="h-[380px] animate-pulse rounded-3xl border border-white/10 bg-white/5" />
-                <div className="h-40 animate-pulse rounded-3xl border border-white/10 bg-white/5" />
-            </div>
-        );
+export default async function AnimeDetailPage({
+    params,
+}: AnimeDetailPageProps) {
+    const { id } = await params;
+    const numericId = Number(id);
+
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+        notFound();
     }
 
-    if (error) {
-        return (
-            <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/15 text-red-400">
-                    <AlertCircle className="h-7 w-7" />
-                </span>
-                <h1 className="mt-4 text-2xl font-bold text-white">
-                    Gagal Memuat Detail Anime
-                </h1>
-                <p className="mt-2 text-sm text-slate-400">{error}</p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                        type="button"
-                        onClick={() => setReloadKey((prev) => prev + 1)}
-                        className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-                    >
-                        <RotateCcw className="h-4 w-4" />
-                        Coba Lagi
-                    </button>
-                    <Link
-                        href="/anime"
-                        className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
-                    >
-                        Kembali ke Katalog
-                    </Link>
-                </div>
-            </div>
-        );
-    }
-
-    if (notFound || !anime) {
-        return (
-            <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-                <SearchX className="h-14 w-14 text-slate-500" />
-                <h1 className="mt-4 text-2xl font-bold text-white">
-                    Anime Tidak Ditemukan
-                </h1>
-                <p className="mt-2 text-sm text-slate-400">
-                    Data anime dengan ID tersebut tidak tersedia di katalog kami.
-                </p>
-                <Link
-                    href="/anime"
-                    className="mt-6 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-                >
-                    Kembali ke Daftar Anime
-                </Link>
-            </div>
-        );
+    const result = await fetchAnimeDetailById(numericId);
+    if (!result) {
+        notFound();
     }
 
     return (
         <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-            {notice && (
+            {result.source === "fallback" && result.message && (
                 <div
                     role="status"
                     className="flex items-center gap-2.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 sm:text-sm"
                 >
                     <Info className="h-4 w-4 shrink-0 text-amber-400" />
-                    <span>{notice}</span>
+                    <span>{result.message}</span>
                 </div>
             )}
-            <AnimeDetailHero anime={anime} />
+            <AnimeDetailHero anime={result.data} />
         </div>
     );
 }
