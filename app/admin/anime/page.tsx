@@ -7,9 +7,11 @@ import AdminAnimeManager from "@/components/admin/AdminAnimeManager";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminAnimeListPage() {
-    const { data: animes } = listAdminAnimes({ limit: 50 });
-    const genres = listAdminGenres();
+export default async function AdminAnimeListPage() {
+    const [{ data: animes }, genres] = await Promise.all([
+        listAdminAnimes({ limit: 50 }),
+        listAdminGenres(),
+    ]);
 
     return (
         <div className="space-y-6">
