@@ -10,8 +10,10 @@ import {
 } from "lucide-react";
 import { getAdminDashboardStats } from "@/lib/admin-anime-store";
 
-export default function AdminDashboardPage() {
-    const stats = getAdminDashboardStats();
+export const dynamic = "force-dynamic";
+
+export default async function AdminDashboardPage() {
+    const stats = await getAdminDashboardStats();
     const maxGenreCount = Math.max(
         1,
         ...stats.genreDistribution.map((g) => g.count)

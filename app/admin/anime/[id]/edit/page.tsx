@@ -14,13 +14,13 @@ interface EditAnimePageProps {
 
 export default async function EditAnimePage({ params }: EditAnimePageProps) {
     const { id } = await params;
-    const anime = getAdminAnimeById(id);
+    const anime = await getAdminAnimeById(id);
 
     if (!anime) {
         notFound();
     }
 
-    const genres = listAdminGenres();
+    const genres = await listAdminGenres();
 
     return (
         <div className="space-y-6">

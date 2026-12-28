@@ -1,5 +1,9 @@
 import { Prisma, type WatchStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import {
+    fetchAnimeCatalog,
+    fetchAnimeDetailById,
+} from "@/lib/jikan";
 import type {
     AnimeRatingSummary,
     UserRatingItem,
@@ -102,6 +106,7 @@ async function fetchJikanAnimeMetadata(
 
     const json = (await res.json()) as { data?: JikanAnimePayload };
     const data = json.data;
+
     if (!data) {
         throw new WatchlistError(
             `Anime dengan malId ${malId} tidak ditemukan.`,
@@ -186,9 +191,11 @@ export async function resolveOrCreateAnime(input: WatchlistAnimeInput) {
         const existingById = await prisma.anime.findUnique({
             where: { id: input.animeId.trim() },
         });
+
         if (existingById) {
             return existingById;
         }
+
         if (!input.malId) {
             throw new WatchlistError(
                 `Anime dengan ID "${input.animeId}" tidak ditemukan.`,
@@ -215,7 +222,37 @@ export async function resolveOrCreateAnime(input: WatchlistAnimeInput) {
     const existingByMalId = await prisma.anime.findUnique({
         where: { malId },
     });
+
     if (existingByMalId) {
+        const needsImage =
+            !existingByMalId.imageUrl ||
+            existingByMalId.imageUrl.includes("placehold.co");
+
+        if (!needsImage) {
+            return existingByMalId;
+        }
+
+        try {
+            const metadata = await fetchJikanAnimeMetadata(malId);
+
+            if (
+                metadata.imageUrl &&
+                !metadata.imageUrl.includes("placehold.co")
+            ) {
+                return await prisma.anime.update({
+                    where: { id: existingByMalId.id },
+                    data: {
+                        imageUrl: metadata.imageUrl,
+                    },
+                });
+            }
+        } catch (error) {
+            console.error(
+                "Gagal memperbarui poster anime dari Jikan:",
+                error
+            );
+        }
+
         return existingByMalId;
     }
 
@@ -225,6 +262,7 @@ export async function resolveOrCreateAnime(input: WatchlistAnimeInput) {
             : await fetchJikanAnimeMetadata(malId);
 
     const title = metadata.title?.trim();
+
     if (!title) {
         throw new WatchlistError("Judul anime tidak valid.", 400);
     }
@@ -240,6 +278,7 @@ export async function resolveOrCreateAnime(input: WatchlistAnimeInput) {
                 data: { malId },
             });
         }
+
         return existingByTitle;
     }
 
@@ -288,8 +327,10 @@ export async function resolveOrCreateAnime(input: WatchlistAnimeInput) {
                     OR: [{ malId }, { title }],
                 },
             });
+
             if (fallback) return fallback;
         }
+
         throw error;
     }
 }
@@ -346,6 +387,80 @@ export function mapWatchlistRecord(
     };
 }
 
+// Membantu pencocokan judul anime.
+function normalizeAnimeTitle(title: string): string {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+}
+
+// Mengambil poster dari sumber yang sama dengan katalog anime.
+async function fetchWatchlistPoster(anime: {
+    malId: number | null;
+    title: string;
+    titleEnglish: string | null;
+}): Promise<string | null> {
+    try {
+        // Prioritaskan pencarian menggunakan MAL ID.
+        if (anime.malId) {
+            const detail = await fetchAnimeDetailById(anime.malId);
+
+            const poster =
+                detail?.data?.images?.webp?.large_image_url ||
+                detail?.data?.images?.jpg?.large_image_url ||
+                detail?.data?.images?.jpg?.image_url;
+
+            if (poster) {
+                return poster;
+            }
+        }
+
+        // Jika MAL ID tidak tersedia, cari berdasarkan judul.
+        const result = await fetchAnimeCatalog({
+            q: anime.title,
+            limit: 10,
+        });
+
+        const searchTitles = [
+            anime.title,
+            anime.titleEnglish,
+        ].filter((title): title is string => Boolean(title));
+
+        const matchedAnime = result.data.find((item) => {
+            const resultTitles = [
+                item.title,
+                item.title_english,
+            ].filter((title): title is string => Boolean(title));
+
+            return resultTitles.some((resultTitle) =>
+                searchTitles.some(
+                    (searchTitle) =>
+                        normalizeAnimeTitle(resultTitle) ===
+                        normalizeAnimeTitle(searchTitle)
+                )
+            );
+        });
+
+        if (!matchedAnime) {
+            return null;
+        }
+
+        return (
+            matchedAnime.images?.webp?.large_image_url ||
+            matchedAnime.images?.jpg?.large_image_url ||
+            matchedAnime.images?.jpg?.image_url ||
+            null
+        );
+    } catch (error) {
+        console.error(
+            `Gagal mengambil poster anime "${anime.title}":`,
+            error
+        );
+
+        return null;
+    }
+}
+
 export async function getUserWatchlist(
     userId: string,
     filters?: {
@@ -377,6 +492,7 @@ export async function getUserWatchlist(
 
     if (filters?.q && filters.q.trim()) {
         const keyword = filters.q.trim();
+
         where.anime = {
             ...(where.anime as Prisma.AnimeWhereInput | undefined),
             OR: [
@@ -397,7 +513,53 @@ export async function getUserWatchlist(
         return [];
     }
 
-    const animeIds = records.map((item) => item.animeId);
+    // Perbaiki poster yang masih kosong atau menggunakan placeholder.
+    const refreshedRecords: typeof records = [];
+
+    for (const record of records) {
+        const currentImage = record.anime.imageUrl;
+
+        const needsImage =
+            !currentImage ||
+            !currentImage.trim() ||
+            currentImage.includes("placehold.co");
+
+        if (!needsImage) {
+            refreshedRecords.push(record);
+            continue;
+        }
+
+        const poster = await fetchWatchlistPoster({
+            malId: record.anime.malId,
+            title: record.anime.title,
+            titleEnglish: record.anime.titleEnglish,
+        });
+
+        if (!poster) {
+            refreshedRecords.push(record);
+            continue;
+        }
+
+        const updatedAnime = await prisma.anime.update({
+            where: {
+                id: record.anime.id,
+            },
+            data: {
+                imageUrl: poster,
+            },
+        });
+
+        refreshedRecords.push({
+            ...record,
+            anime: {
+                ...record.anime,
+                imageUrl: updatedAnime.imageUrl,
+            },
+        });
+    }
+
+    const animeIds = refreshedRecords.map((item) => item.animeId);
+
     const ratings = await prisma.rating.findMany({
         where: {
             userId,
@@ -420,7 +582,7 @@ export async function getUserWatchlist(
         ])
     );
 
-    return records.map((record) =>
+    return refreshedRecords.map((record) =>
         mapWatchlistRecord(record, ratingMap.get(record.animeId) ?? null)
     );
 }
@@ -467,6 +629,7 @@ export async function getAnimeRatingSummary(params: {
     });
 
     const totalRatings = ratings.length;
+
     const averageScore =
         totalRatings > 0
             ? Number(
@@ -506,4 +669,3 @@ export async function getAnimeRatingSummary(params: {
         })),
     };
 }
-
