@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
     const page = Number(searchParams.get("page") ?? "1") || 1;
     const limit = Number(searchParams.get("limit") ?? "20") || 20;
 
-    const result = listAdminAnimes({ q, genre, status, page, limit });
+    const result = await listAdminAnimes({ q, genre, status, page, limit });
     return NextResponse.json(result, { status: 200 });
 }
 
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-        const created = createAdminAnime(validation.data as AdminAnimeInput);
+        const created = await createAdminAnime(validation.data as AdminAnimeInput);
         return NextResponse.json(
             {
                 message: "Anime berhasil ditambahkan.",
