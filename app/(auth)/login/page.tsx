@@ -24,7 +24,15 @@ function LoginFormContent() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+
+    const [error, setError] = useState<string | null>(
+        searchParams.get("googleError") === "unregistered"
+            ? "Akun Google belum terdaftar. Silakan daftar terlebih dahulu."
+            : searchParams.get("googleError") === "failed"
+                ? "Login Google gagal. Silakan coba lagi atau daftar akun terlebih dahulu."
+                : null
+    );
+
     const [success, setSuccess] = useState<string | null>(
         searchParams.get("registered") === "true"
             ? "Akun berhasil dibuat. Silakan masuk dengan akun kamu."
@@ -93,11 +101,13 @@ function LoginFormContent() {
                 await authClient.signIn.social({
                     provider: "google",
                     callbackURL: redirectParam || "/",
+                    errorCallbackURL: "/login?googleError=failed",
                 });
 
             if (googleError) {
                 setError(
-                    googleError.message || "Gagal masuk menggunakan Google."
+                    googleError.message ||
+                        "Akun Google belum dapat digunakan. Silakan coba lagi atau daftar terlebih dahulu."
                 );
                 setLoading(false);
             }
@@ -144,8 +154,8 @@ function LoginFormContent() {
                         </div>
 
                         <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                        <span className="text-white">Ani</span>
-                        <span className="text-blue-400">Mora</span>
+                            <span className="text-white">Ani</span>
+                            <span className="text-blue-400">Mora</span>
                         </span>
                     </Link>
                 </header>
@@ -202,7 +212,8 @@ function LoginFormContent() {
                                 </p>
 
                                 <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-2xl lg:text-3xl">
-                                <span className="text-white">Welcome to Ani</span><span className="text-blue-400">Mora</span>
+                                    <span className="text-white">Welcome to Ani</span>
+                                    <span className="text-blue-400">Mora</span>
                                 </h2>
 
                                 <p className="mt-2 text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
@@ -224,7 +235,7 @@ function LoginFormContent() {
                             {error && (
                                 <div
                                     role="alert"
-                                    className="mb-3 rounded-xl border border-red-500/30 bg-red-500/15 px-3 py-2 text-xs text-red-200 md:mb-3 lg:mb-4 lg:px-4 lg:py-3 lg:text-sm"
+                                    className="mb-3 rounded-xl border border-red-500/30 bg-red-500/15 px-3 py-2 text-xs leading-5 text-red-200 md:mb-3 lg:mb-4 lg:px-4 lg:py-3 lg:text-sm"
                                 >
                                     {error}
                                 </div>
