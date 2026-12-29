@@ -98,13 +98,16 @@ export default function Navbar() {
     return (
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080d1a]/85 backdrop-blur-md">
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
                         <Play className="h-4 w-4 fill-current" />
                     </span>
-                    <span className="text-lg font-bold tracking-tight text-white">
-                        AniMora
+
+                    <span className="text-lg font-bold tracking-tight">
+                        <span className="text-white">Ani</span>
+                        <span className="text-blue-500">Mora</span>
                     </span>
                 </Link>
 
@@ -134,7 +137,7 @@ export default function Navbar() {
                     })}
                 </nav>
 
-                {/* Kanan: Search & Login / Profile Dropdown */}
+                {/* Search & Login / Profile Dropdown */}
                 <div className="flex items-center gap-3">
                     <Link
                         href="/anime"
@@ -164,19 +167,23 @@ export default function Navbar() {
                                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white">
                                     <User className="h-4 w-4" />
                                 </span>
+
                                 <span className="hidden max-w-[120px] truncate text-xs font-semibold sm:inline">
                                     {user.name}
                                 </span>
+
                                 <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                             </button>
 
                             {menuOpen && (
                                 <div className="absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426] p-2 shadow-2xl shadow-black/30">
+
                                     {/* Informasi Akun */}
                                     <div className="border-b border-white/10 px-3 py-3">
                                         <p className="truncate text-sm font-semibold text-white">
                                             {user.name}
                                         </p>
+
                                         <p className="mt-1 truncate text-xs text-slate-400">
                                             {user.email}
                                         </p>
