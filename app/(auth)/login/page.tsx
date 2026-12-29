@@ -144,7 +144,8 @@ function LoginFormContent() {
                         </div>
 
                         <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                            AniMora
+                        <span className="text-white">Ani</span>
+                        <span className="text-blue-400">Mora</span>
                         </span>
                     </Link>
                 </header>
@@ -201,7 +202,7 @@ function LoginFormContent() {
                                 </p>
 
                                 <h2 className="text-xl font-bold tracking-tight sm:text-2xl md:text-2xl lg:text-3xl">
-                                    Welcome to AniMora
+                                <span className="text-white">Welcome to Ani</span><span className="text-blue-400">Mora</span>
                                 </h2>
 
                                 <p className="mt-2 text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">

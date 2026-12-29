@@ -84,7 +84,6 @@ export default function RegisterPage() {
 
     return (
         <main className="relative min-h-dvh overflow-hidden bg-[#080f1e] text-white">
-
             {/* VIDEO BACKGROUND */}
             <video
                 ref={videoRef}
@@ -112,11 +111,12 @@ export default function RegisterPage() {
                 <header>
                     <Link href="/" className="inline-flex items-center gap-2 sm:gap-3">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 shadow-lg shadow-blue-600/30 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 lg:rounded-xl">
-                            <Play className="h-4 w-4 fill-white text-white lg:h-5 lg:w-5" />
+                            <Play className="h-4 w-4 fill-white text-white sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
                         </div>
 
                         <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                            AniMora
+                            <span className="text-white">Ani</span>
+                            <span className="text-blue-400">Mora</span>
                         </span>
                     </Link>
                 </header>
@@ -165,11 +165,12 @@ export default function RegisterPage() {
                     {/* REGISTER CARD */}
                     <section className="mx-auto w-full max-w-[430px] sm:max-w-[440px] md:max-w-[450px] lg:mx-0 lg:ml-auto lg:w-[calc(48%+86px)] lg:max-w-[726px] lg:-ml-[38px] lg:shrink-0">
 
-                        <div className="rounded-2xl border border-white/15 bg-[#142238]/50 p-4 shadow-2xl shadow-black/25 backdrop-blur-md sm:rounded-2xl sm:p-5 md:rounded-3xl md:border-white/25 md:p-6 lg:p-8 xl:p-10">
+                        {/* CARD */}
+                        <div className="rounded-2xl border border-white/15 bg-[#142238]/50 p-4 shadow-2xl shadow-black/25 backdrop-blur-md sm:rounded-2xl sm:px-5 sm:py-6 md:rounded-3xl md:border-white/25 md:px-6 md:py-7 lg:px-8 lg:py-8 xl:px-10 xl:py-9">
 
                             {/* FORM HEADING */}
-                            <div className="mb-3 sm:mb-4 md:mb-4 lg:mb-6">
-                                <p className="mb-1.5 text-[10px] font-semibold tracking-widest text-blue-400 sm:text-xs md:text-xs lg:mb-3 lg:text-sm">
+                            <div className="mb-4 sm:mb-4 md:mb-5 lg:mb-6">
+                                <p className="mb-2 text-[10px] font-semibold tracking-widest text-blue-400 sm:text-xs md:text-xs lg:mb-3 lg:text-sm">
                                     JOIN THE ANIMORA COMMUNITY
                                 </p>
 
@@ -177,7 +178,7 @@ export default function RegisterPage() {
                                     Create your account
                                 </h2>
 
-                                <p className="mt-1.5 text-xs leading-5 text-slate-200 sm:text-xs md:mt-1.5 lg:mt-3 lg:text-sm lg:leading-6">
+                                <p className="mt-2 text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
                                     Bergabung dan mulai perjalanan anime-mu bersama AniMora.
                                 </p>
                             </div>
@@ -186,7 +187,7 @@ export default function RegisterPage() {
                             {error && (
                                 <div
                                     role="alert"
-                                    className="mb-2 rounded-xl border border-red-500/30 bg-red-500/15 px-3 py-2 text-xs leading-4 text-red-200 md:mb-3 lg:mb-4 lg:px-4 lg:py-3 lg:text-sm lg:leading-6"
+                                    className="mb-3 rounded-xl border border-red-500/30 bg-red-500/15 px-3 py-2 text-xs leading-5 text-red-200 md:mb-3 lg:mb-4 lg:px-4 lg:py-3 lg:text-sm"
                                 >
                                     {error}
                                 </div>
@@ -195,14 +196,13 @@ export default function RegisterPage() {
                             {/* REGISTER FORM */}
                             <form
                                 onSubmit={handleSubmit}
-                                className="space-y-2 md:space-y-2.5 lg:space-y-4"
+                                className="space-y-3 md:space-y-3 lg:space-y-4"
                             >
-
                                 {/* FULL NAME */}
                                 <div>
                                     <label
                                         htmlFor="name"
-                                        className="mb-1 block text-xs font-medium text-white lg:mb-2 lg:text-sm"
+                                        className="mb-1 block text-xs font-medium text-white md:mb-1 lg:mb-2 lg:text-sm"
                                     >
                                         Nama lengkap
                                     </label>
@@ -218,7 +218,7 @@ export default function RegisterPage() {
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
                                             placeholder="Masukkan nama lengkap"
-                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2 lg:py-3.5 lg:pl-12"
+                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2.5 lg:py-3 lg:pl-12"
                                         />
                                     </div>
                                 </div>
@@ -227,7 +227,7 @@ export default function RegisterPage() {
                                 <div>
                                     <label
                                         htmlFor="email"
-                                        className="mb-1 block text-xs font-medium text-white lg:mb-2 lg:text-sm"
+                                        className="mb-1 block text-xs font-medium text-white md:mb-1 lg:mb-2 lg:text-sm"
                                     >
                                         Email
                                     </label>
@@ -243,7 +243,7 @@ export default function RegisterPage() {
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             placeholder="Masukkan email kamu"
-                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2 lg:py-3.5 lg:pl-12"
+                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2.5 lg:py-3 lg:pl-12"
                                         />
                                     </div>
                                 </div>
@@ -252,7 +252,7 @@ export default function RegisterPage() {
                                 <div>
                                     <label
                                         htmlFor="password"
-                                        className="mb-1 block text-xs font-medium text-white lg:mb-2 lg:text-sm"
+                                        className="mb-1 block text-xs font-medium text-white md:mb-1 lg:mb-2 lg:text-sm"
                                     >
                                         Password
                                     </label>
@@ -269,7 +269,7 @@ export default function RegisterPage() {
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             placeholder="Minimal 8 karakter"
-                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2 lg:py-3.5 lg:pl-12"
+                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2.5 lg:py-3 lg:pl-12"
                                         />
 
                                         <button
@@ -291,7 +291,7 @@ export default function RegisterPage() {
                                 <div>
                                     <label
                                         htmlFor="confirmPassword"
-                                        className="mb-1 block text-xs font-medium text-white lg:mb-2 lg:text-sm"
+                                        className="mb-1 block text-xs font-medium text-white md:mb-1 lg:mb-2 lg:text-sm"
                                     >
                                         Konfirmasi password
                                     </label>
@@ -308,7 +308,7 @@ export default function RegisterPage() {
                                             value={confirmPassword}
                                             onChange={(e) => setConfirmPassword(e.target.value)}
                                             placeholder="Ulangi password kamu"
-                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2 lg:py-3.5 lg:pl-12"
+                                            className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-300/70 hover:border-white/35 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 md:py-2.5 lg:py-3 lg:pl-12"
                                         />
 
                                         <button
@@ -341,9 +341,9 @@ export default function RegisterPage() {
                             </form>
 
                             {/* DIVIDER */}
-                            <div className="my-3 flex items-center gap-3 md:my-3 lg:my-6 lg:gap-4">
+                            <div className="my-3 flex items-center gap-3 sm:my-3 md:my-4 lg:my-5 lg:gap-4">
                                 <div className="h-px flex-1 bg-white/20" />
-                                <span className="text-[10px] text-slate-200 lg:text-xs">
+                                <span className="text-[10px] text-slate-200 sm:text-[10px] lg:text-xs">
                                     atau daftar dengan
                                 </span>
                                 <div className="h-px flex-1 bg-white/20" />
@@ -384,7 +384,7 @@ export default function RegisterPage() {
                             </button>
 
                             {/* LOGIN LINK */}
-                            <p className="mt-3 text-center text-xs text-slate-200 md:mt-3 lg:mt-6 lg:text-sm">
+                            <p className="mt-3 text-center text-xs text-slate-200 md:mt-4 lg:mt-6 lg:text-sm">
                                 Sudah punya akun?{" "}
                                 <Link
                                     href="/login"
@@ -395,7 +395,7 @@ export default function RegisterPage() {
                             </p>
 
                             {/* BACK HOME */}
-                            <div className="mt-3 border-t border-white/15 pt-3 text-center md:mt-3 md:pt-3 lg:mt-6 lg:pt-6">
+                            <div className="mt-3 border-t border-white/15 pt-3 text-center md:mt-4 md:pt-3 lg:mt-6 lg:pt-5">
                                 <Link
                                     href="/"
                                     className="inline-flex items-center gap-2 text-xs text-slate-200 transition hover:text-white lg:text-sm"
