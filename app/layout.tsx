@@ -12,13 +12,56 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DEFAULT_TITLE = "Animora — Jelajahi & Kelola Watchlist Anime";
+const DEFAULT_DESCRIPTION =
+  "Platform katalog dan watchlist anime modern. Temukan anime populer, cari judul secara instan, filter berdasarkan genre, dan pantau progres tontonanmu.";
+
+function getMetadataBase(): URL {
+  const envUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const raw = envUrl || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
+
+  try {
+    return new URL(raw);
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: {
-    default: "Animora — Jelajahi & Kelola Watchlist Anime",
+    default: DEFAULT_TITLE,
     template: "%s | Animora",
   },
-  description:
-    "Platform katalog dan watchlist anime modern. Temukan anime populer, cari judul secara instan, filter berdasarkan genre, dan pantau progres tontonanmu.",
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "anime",
+    "katalog anime",
+    "watchlist anime",
+    "rating anime",
+    "AniList",
+    "Animora",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Animora",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/images/Logo_Animora.PNG",
+        alt: "Logo Animora",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/images/Logo_Animora.PNG"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

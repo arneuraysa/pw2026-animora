@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type {
     Anime,
     CatalogDetailResponse,
@@ -439,7 +440,7 @@ export async function fetchSeasonalAnime(
     });
 }
 
-export async function fetchAnimeDetailById(
+export const fetchAnimeDetailById = cache(async function fetchAnimeDetailById(
     id: string | number
 ): Promise<CatalogDetailResponse<Anime> | null> {
     const numericId = Number(id);
@@ -510,7 +511,7 @@ export async function fetchAnimeDetailById(
         }
         throw new Error("Gagal mengambil detail anime dari server API.");
     }
-}
+});
 
 export async function getFeaturedAnime(limit = 3): Promise<Anime[]> {
     const res = await fetchFeaturedAnime(limit);

@@ -91,7 +91,7 @@ export default function RegisterPage() {
             if (googleError) {
                 setError(
                     googleError.message ||
-                        "Gagal mendaftar menggunakan Google. Silakan coba lagi."
+                    "Gagal mendaftar menggunakan Google. Silakan coba lagi."
                 );
                 setLoading(false);
             }
@@ -132,15 +132,18 @@ export default function RegisterPage() {
 
                 {/* BRAND */}
                 <header>
-                    <Link href="/" className="inline-flex items-center gap-2 sm:gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 shadow-lg shadow-blue-600/30 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 lg:rounded-xl">
-                            <Play className="h-4 w-4 fill-white text-white sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
+                    <Link href="/" className="flex items-center gap-3">
+                        <img
+                            src="/images/Logo_Animora.PNG"
+                            alt="Logo Animora"
+                            className="h-9 w-9 rounded-xl object-contain"
+                        />
+                        <div>
+                            <p className="text-1 font-bold">
+                                <span className="text-white">Ani</span>
+                                <span className="text-blue-500">Mora</span>
+                            </p>
                         </div>
-
-                        <span className="text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
-                            <span className="text-white">Ani</span>
-                            <span className="text-blue-400">Mora</span>
-                        </span>
                     </Link>
                 </header>
 
