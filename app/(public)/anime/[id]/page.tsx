@@ -8,6 +8,18 @@ interface AnimeDetailPageProps {
     params: Promise<{ id: string }>;
 }
 
+function truncateDescription(text: string | null, maxLength = 155): string | null {
+    if (!text) return null;
+    const normalized = text.replace(/\s+/g, " ").trim();
+    if (!normalized) return null;
+    if (normalized.length <= maxLength) return normalized;
+
+    const sliced = normalized.slice(0, maxLength);
+    const lastSpace = sliced.lastIndexOf(" ");
+    const clean = lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced;
+    return `${clean}...`;
+}
+
 export async function generateMetadata({
     params,
 }: AnimeDetailPageProps): Promise<Metadata> {
@@ -16,8 +28,12 @@ export async function generateMetadata({
 
     if (!Number.isInteger(numericId) || numericId <= 0) {
         return {
-            title: "Anime Tidak Ditemukan | Animora",
+            title: "Anime Tidak Ditemukan",
             description: "Detail anime tidak ditemukan di katalog Animora.",
+            robots: {
+                index: false,
+                follow: false,
+            },
         };
     }
 
@@ -25,22 +41,62 @@ export async function generateMetadata({
         const result = await fetchAnimeDetailById(numericId);
         if (!result) {
             return {
-                title: "Anime Tidak Ditemukan | Animora",
+                title: "Anime Tidak Ditemukan",
                 description: "Detail anime tidak ditemukan di katalog Animora.",
+                robots: {
+                    index: false,
+                    follow: false,
+                },
             };
         }
 
-        const title = result.data.title_english || result.data.title;
+        const anime = result.data;
+        const title = anime.title_english || anime.title;
+        const description =
+            truncateDescription(anime.synopsis) ||
+            `Informasi lengkap, skor, dan watchlist untuk ${title} di Animora.`;
+        const imageUrl =
+            anime.banner_image ||
+            anime.images?.webp?.large_image_url ||
+            anime.images?.jpg?.large_image_url ||
+            anime.images?.jpg?.image_url ||
+            null;
+        const canonical = `/anime/${numericId}`;
+        const fullTitle = `${title} | Animora`;
+
         return {
-            title: `${title} | Animora`,
-            description:
-                result.data.synopsis?.slice(0, 155) ||
-                `Informasi lengkap, skor, dan watchlist untuk ${title} di Animora.`,
+            title,
+            description,
+            alternates: {
+                canonical,
+            },
+            openGraph: {
+                type: "article",
+                locale: "id_ID",
+                siteName: "Animora",
+                url: canonical,
+                title: fullTitle,
+                description,
+                images: [
+                    imageUrl
+                        ? { url: imageUrl, alt: title }
+                        : { url: "/images/Logo_Animora.PNG", alt: "Logo Animora" },
+                ],
+            },
+            twitter: {
+                card: imageUrl ? "summary_large_image" : "summary",
+                title: fullTitle,
+                description,
+                images: [imageUrl ?? "/images/Logo_Animora.PNG"],
+            },
         };
     } catch {
         return {
-            title: "Detail Anime | Animora",
+            title: "Detail Anime",
             description: "Detail informasi anime di katalog Animora.",
+            alternates: {
+                canonical: `/anime/${numericId}`,
+            },
         };
     }
 }

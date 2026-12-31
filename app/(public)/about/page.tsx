@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
     Bookmark,
@@ -8,6 +9,38 @@ import {
     ShieldCheck,
     Sparkles,
 } from "lucide-react";
+
+const ABOUT_TITLE = "Tentang Animora";
+const ABOUT_DESCRIPTION =
+    "Kenali Animora, platform katalog dan watchlist anime modern berbasis Next.js dan AniList GraphQL API dengan live search, filter lengkap, dan pelacakan progres tontonan.";
+
+export const metadata: Metadata = {
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    alternates: {
+        canonical: "/about",
+    },
+    openGraph: {
+        type: "website",
+        locale: "id_ID",
+        siteName: "Animora",
+        url: "/about",
+        title: `${ABOUT_TITLE} | Animora`,
+        description: ABOUT_DESCRIPTION,
+        images: [
+            {
+                url: "/images/Logo_Animora.PNG",
+                alt: "Logo Animora",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary",
+        title: `${ABOUT_TITLE} | Animora`,
+        description: ABOUT_DESCRIPTION,
+        images: ["/images/Logo_Animora.PNG"],
+    },
+};
 
 const features = [
     {
