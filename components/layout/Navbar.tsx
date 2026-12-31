@@ -189,14 +189,6 @@ export default function Navbar() {
                                         <p className="mt-1 truncate text-xs text-slate-400">
                                             {user.email}
                                         </p>
-                                        <span
-                                            className={`mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${user.role === "admin"
-                                                ? "bg-blue-600/20 text-blue-400"
-                                                : "bg-white/10 text-slate-300"
-                                                }`}
-                                        >
-                                            Role: {user.role}
-                                        </span>
                                     </div>
 
                                     {/* Menu Akun */}
