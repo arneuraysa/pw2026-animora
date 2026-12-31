@@ -68,7 +68,8 @@ export default function HeroCarousel({ animes }: HeroCarouselProps) {
                         src={imageUrl}
                         alt={title}
                         fill
-                        priority
+                        loading="eager"
+                        fetchPriority="high"
                         sizes="100vw"
                         className="object-cover object-center opacity-75 transition-all duration-700"
                         onError={() =>
