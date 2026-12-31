@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Play } from "lucide-react";
 
 export default function Footer() {
     return (
@@ -7,11 +6,6 @@ export default function Footer() {
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row lg:px-8">
                 {/* Brand */}
                 <Link href="/" className="flex items-center gap-3">
-                    <img
-                        src="/images/Logo_Animora.PNG"
-                        alt="Logo Animora"
-                        className="h-9 w-9 rounded-xl object-contain"
-                    />
                     <div>
                         <p className="text-sm font-bold">
                             <span className="text-white">Ani</span>

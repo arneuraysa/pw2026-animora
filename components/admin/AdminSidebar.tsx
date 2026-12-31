@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -9,7 +10,6 @@ import {
     LayoutDashboard,
     LogOut,
     Menu,
-    Play,
     PlusCircle,
     ShieldCheck,
     Tags,
@@ -74,12 +74,18 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                     onClick={onNavigate}
                     className="flex items-center gap-2.5 px-2"
                 >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
-                        <Play className="h-4 w-4 fill-current" />
-                    </span>
+                    <div className="relative h-9 w-9 shrink-0">
+                        <Image
+                            src="/images/Logo_Animora.PNG"
+                            alt="Logo AniMora"
+                            fill
+                            sizes="36px"
+                            className="object-contain"
+                        />
+                    </div>
                     <div>
                         <p className="text-base font-bold tracking-tight text-white">
-                            Animora
+                            Ani<span className="text-blue-400">Mora</span>
                         </p>
                         <p className="text-[11px] font-medium text-blue-400">
                             Admin Panel
@@ -154,11 +160,17 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
             {/* Mobile Topbar */}
             <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#080d1a]/95 px-4 py-3 backdrop-blur-md lg:hidden">
                 <Link href="/admin/dashboard" className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                    </span>
+                    <div className="relative h-8 w-8 shrink-0">
+                        <Image
+                            src="/images/Logo_Animora.PNG"
+                            alt="Logo AniMora"
+                            fill
+                            sizes="32px"
+                            className="object-contain"
+                        />
+                    </div>
                     <span className="text-sm font-bold text-white">
-                        Animora Admin
+                        Ani<span className="text-blue-400">Mora</span> Admin
                     </span>
                 </Link>
 

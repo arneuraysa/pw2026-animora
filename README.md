@@ -3,7 +3,7 @@ Platform Watchlist Anime
 Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi detail anime, mengelola watchlist pribadi, memperbarui status tontonan, memantau progres episode, dan memberikan rating anime.
 - **Tim** : NekoByte
 - **Live** : [URL Vercel]
-- **Mentor** : [Nama Mentor]
+- **Mentor** : Hikmal Maulana
 
 ## Anggota & Pembagian Fitur
 | Nama                    | NPM       | Peran                   | Fitur yang Dipegang     |
@@ -15,8 +15,8 @@ Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi 
 | Raflitya Rahman         | 243040095 | Anggota 4               | Watchlist & Rating      |
 
 ## Akun Demo
-- **Admin** : [Email demo] / [Password demo]
-- **User** : [Email demo] / [Password demo]
+- **Admin** : adminanimora@gmail.com / rahasia
+- **User** : akundemo@gmail.com / demo1234
 
 ## ERD
 

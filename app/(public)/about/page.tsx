@@ -75,13 +75,13 @@ export default function AboutPage() {
             <section className="rounded-3xl border border-white/10 bg-[#0d1426] p-8 text-center sm:p-12">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-600/20 px-3.5 py-1 text-xs font-semibold text-blue-400">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Tentang Animora
+                    Tentang AniMora
                 </span>
                 <h1 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
                     Find. Watch. Track. <span className="text-blue-400">Enjoy.</span>
                 </h1>
                 <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                    Animora adalah platform katalog dan watchlist anime berbasis web yang
+                    AniMora adalah platform katalog dan watchlist anime berbasis web yang
                     dibangun dengan <span className="font-semibold text-white">Next.js</span>{" "}
                     dan{" "}
                     <span className="font-semibold text-white">AniList GraphQL API</span>{" "}
@@ -139,7 +139,7 @@ export default function AboutPage() {
                         Kontak
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                        Animora dikembangkan oleh Tim NekoByte. Laporkan masukan atau isu
+                        AniMora dikembangkan oleh Tim NekoByte. Laporkan masukan atau isu
                         melalui repositori GitHub proyek kami.
                     </p>
                 </div>
