@@ -169,26 +169,25 @@ export default function WatchlistManager({
             </div>
 
             {/* Statistik Watchlist */}
-            <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+            <section className="grid grid-cols-6 gap-2.5 sm:grid-cols-5 sm:gap-3 lg:gap-4">
                 {summaryCards.map((card, index) => {
                     const Icon = card.icon;
-                    const isLastCard = index === summaryCards.length - 1;
 
                     return (
                         <div
                             key={card.label}
-                            className={
-                                isLastCard ? "col-span-2 lg:col-span-1" : ""
-                            }
+                            className={`min-w-0 ${
+                                index < 3 ? "col-span-2" : "col-span-3"
+                            } sm:col-span-1`}
                         >
-                            <div className="flex min-h-[112px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#0d1426] px-2 py-3 text-center sm:min-h-[120px] sm:py-4">
+                            <div className="flex min-h-[108px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#0d1426] px-2 py-3 text-center sm:min-h-[120px] sm:px-2 sm:py-4">
                                 <span
-                                    className={`flex h-8 w-8 items-center justify-center rounded-xl ${card.accent}`}
+                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${card.accent}`}
                                 >
                                     <Icon className="h-4 w-4" />
                                 </span>
 
-                                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:text-xs">
+                                <p className="text-[9px] font-semibold uppercase leading-tight tracking-wide text-slate-400 sm:text-[10px] lg:text-xs">
                                     {card.label}
                                 </p>
 
@@ -224,8 +223,8 @@ export default function WatchlistManager({
             )}
 
             {/* Filter dan Pencarian */}
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0d1426] p-4 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-wrap gap-2">
+            <section className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-2 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="grid w-full grid-cols-5 gap-1">
                     {FILTER_TABS.map((tab) => {
                         const count =
                             tab.value === "all"
@@ -239,7 +238,7 @@ export default function WatchlistManager({
                                 key={tab.value}
                                 type="button"
                                 onClick={() => setStatusFilter(tab.value)}
-                                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                                className={`flex min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-0.5 py-2 text-[8px] font-semibold leading-none transition sm:gap-1 sm:px-2 sm:text-xs ${
                                     isActive
                                         ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
                                         : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
@@ -248,7 +247,7 @@ export default function WatchlistManager({
                                 <span>{tab.label}</span>
 
                                 <span
-                                    className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                                    className={`shrink-0 rounded-full px-1 py-0.5 text-[7px] sm:text-[10px] ${
                                         isActive
                                             ? "bg-white/20 text-white"
                                             : "bg-white/10 text-slate-400"
@@ -261,7 +260,7 @@ export default function WatchlistManager({
                     })}
                 </div>
 
-                <div className="relative w-full lg:w-72">
+                <div className="relative w-full shrink-0 lg:w-72">
                     <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
                     <input
