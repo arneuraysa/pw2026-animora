@@ -55,6 +55,7 @@ export default function WatchlistManager({
 
         for (const item of items) {
             counts[item.status] += 1;
+
             if (item.userRating) {
                 ratedCount += 1;
                 ratingSum += item.userRating.score;
@@ -71,15 +72,18 @@ export default function WatchlistManager({
 
     const filteredItems = useMemo(() => {
         const keyword = query.trim().toLowerCase();
+
         return items.filter((item) => {
             const matchesStatus =
                 statusFilter === "all" || item.status === statusFilter;
+
             const matchesQuery =
                 !keyword ||
                 item.anime.title.toLowerCase().includes(keyword) ||
                 (item.anime.titleEnglish?.toLowerCase().includes(keyword) ??
                     false) ||
                 (item.anime.studio?.toLowerCase().includes(keyword) ?? false);
+
             return matchesStatus && matchesQuery;
         });
     }, [items, statusFilter, query]);
@@ -132,16 +136,19 @@ export default function WatchlistManager({
     ];
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
+            {/* Header */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
                         <Bookmark className="h-5 w-5" />
                     </span>
+
                     <div>
                         <h1 className="text-2xl font-bold text-white sm:text-3xl">
                             Watchlist Saya
                         </h1>
+
                         <p className="text-sm text-slate-400">
                             Daftar anime pribadi milik{" "}
                             <span className="font-semibold text-white">
@@ -161,32 +168,40 @@ export default function WatchlistManager({
                 </Link>
             </div>
 
-            <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {summaryCards.map((card) => {
+            {/* Statistik Watchlist */}
+            <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+                {summaryCards.map((card, index) => {
                     const Icon = card.icon;
+                    const isLastCard = index === summaryCards.length - 1;
+
                     return (
                         <div
                             key={card.label}
-                            className="rounded-2xl border border-white/10 bg-[#0d1426] p-4"
+                            className={
+                                isLastCard ? "col-span-2 lg:col-span-1" : ""
+                            }
                         >
-                            <div className="flex items-center justify-between">
-                                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                                    {card.label}
-                                </p>
+                            <div className="flex min-h-[112px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#0d1426] px-2 py-3 text-center sm:min-h-[120px] sm:py-4">
                                 <span
                                     className={`flex h-8 w-8 items-center justify-center rounded-xl ${card.accent}`}
                                 >
                                     <Icon className="h-4 w-4" />
                                 </span>
+
+                                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:text-xs">
+                                    {card.label}
+                                </p>
+
+                                <p className="text-xl font-extrabold leading-none text-white sm:text-2xl">
+                                    {card.value}
+                                </p>
                             </div>
-                            <p className="mt-2.5 text-2xl font-extrabold text-white">
-                                {card.value}
-                            </p>
                         </div>
                     );
                 })}
             </section>
 
+            {/* Notifikasi */}
             {notice && (
                 <div
                     className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm ${
@@ -196,6 +211,7 @@ export default function WatchlistManager({
                     }`}
                 >
                     <span>{notice.message}</span>
+
                     <button
                         type="button"
                         onClick={() => setNotice(null)}
@@ -207,6 +223,7 @@ export default function WatchlistManager({
                 </div>
             )}
 
+            {/* Filter dan Pencarian */}
             <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0d1426] p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex flex-wrap gap-2">
                     {FILTER_TABS.map((tab) => {
@@ -214,6 +231,7 @@ export default function WatchlistManager({
                             tab.value === "all"
                                 ? stats.total
                                 : stats.counts[tab.value];
+
                         const isActive = statusFilter === tab.value;
 
                         return (
@@ -228,6 +246,7 @@ export default function WatchlistManager({
                                 }`}
                             >
                                 <span>{tab.label}</span>
+
                                 <span
                                     className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                                         isActive
@@ -244,6 +263,7 @@ export default function WatchlistManager({
 
                 <div className="relative w-full lg:w-72">
                     <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+
                     <input
                         type="text"
                         value={query}
@@ -254,18 +274,22 @@ export default function WatchlistManager({
                 </div>
             </section>
 
+            {/* Daftar Watchlist */}
             {items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/15 bg-[#0d1426] px-6 py-16 text-center">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
                         <Bookmark className="h-7 w-7" />
                     </span>
+
                     <h2 className="mt-4 text-xl font-bold text-white">
                         Watchlist Kamu Masih Kosong
                     </h2>
+
                     <p className="mt-2 max-w-md text-sm text-slate-400">
                         Mulai jelajahi katalog anime dan tambahkan judul
                         favoritmu ke watchlist untuk melacak progres tontonan.
                     </p>
+
                     <Link
                         href="/anime"
                         className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
@@ -279,9 +303,11 @@ export default function WatchlistManager({
                     <p className="text-base font-semibold text-white">
                         Tidak ada anime yang sesuai dengan filter ini.
                     </p>
+
                     <p className="mt-1 text-sm text-slate-400">
                         Coba ubah status filter atau kata kunci pencarian.
                     </p>
+
                     <button
                         type="button"
                         onClick={() => {
@@ -309,4 +335,3 @@ export default function WatchlistManager({
         </div>
     );
 }
-
