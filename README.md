@@ -96,7 +96,6 @@ Buka `http://localhost:3000` di browser.
 | 2026-12-24 | Arneu | ChatGPT | Analisis migrasi sistem login demo ke Better Auth | Fitur autentikasi |
 | 2026-12-24 | Arneu | ChatGPT | Perancangan alur Register, Login, Logout, dan role admin/user | Fitur autentikasi dan otorisasi |
 | 2026-12-25 | Dzaky | Gemini | Pembuatan UI komponen manajemen pengguna dan integrasi ke Prisma | `components/admin/AdminUsersManager.tsx`, `app/admin/users/page.tsx` |
-| 2026-12-25 | Dzaky | Gemini | Perbaikan error ESLint `set-state-in-effect` dan warning navigasi register | `components/anime/SearchBar.tsx`, `app/(auth)/register/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Integrasi Login Google dengan Better Auth | `lib/auth.ts`, `app/(auth)/login/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Konfigurasi Google OAuth dan environment variable | `.env.example` |
 | 2026-12-25 | Raflitya | Gemini | Definisi tipe data serta helper Prisma untuk watchlist pribadi, rating anime, dan sinkronisasi data Jikan | `types/watchlist.ts`, `lib/watchlist.ts` |
