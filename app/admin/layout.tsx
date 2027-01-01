@@ -24,9 +24,10 @@ export default async function AdminLayout({
     }
 
     return (
-        <div className="min-h-screen overflow-x-hidden bg-[#080d1a] text-white lg:flex">
+        <div className="min-h-screen overflow-x-hidden bg-[#080d1a] text-white">
             <AdminSidebar user={session} />
-            <main className="min-w-0 w-full flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+
+            <main className="min-w-0 px-4 py-6 sm:px-6 lg:px-8 lg:py-8 md:ml-64">
                 <div className="mx-auto max-w-6xl">{children}</div>
             </main>
         </div>
