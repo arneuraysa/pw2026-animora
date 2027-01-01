@@ -123,7 +123,7 @@ export default async function AnimeListPage({
         type: type !== "all" ? type : undefined,
         status: status !== "all" ? status : undefined,
         page,
-        limit: 20,
+        limit: 18,
     });
 
     return (

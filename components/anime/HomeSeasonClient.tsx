@@ -40,18 +40,25 @@ export default function HomeSeasonClient({
         try {
             const qs =
                 genreId !== "all"
-                    ? `?section=seasonal&genre=${encodeURIComponent(genreId)}&limit=5`
-                    : "?section=seasonal&limit=5";
+                    ? `?section=seasonal&genre=${encodeURIComponent(genreId)}&limit=6`
+                    : "?section=seasonal&limit=6";
+
             const res = await fetch(`/api/catalog${qs}`, {
                 signal: controller.signal,
             });
+
             if (!res.ok) {
                 throw new Error(`HTTP ${res.status}`);
             }
 
             const json = (await res.json()) as CatalogListResponse<Anime>;
             setSeasonal(json.data ?? []);
-            if (json.source === "fallback" && json.message && json.message !== initialNotice) {
+
+            if (
+                json.source === "fallback" &&
+                json.message &&
+                json.message !== initialNotice
+            ) {
                 setSeasonNotice(json.message);
             }
         } catch (err) {
@@ -88,6 +95,7 @@ export default function HomeSeasonClient({
                         <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
                         <span>{error}</span>
                     </div>
+
                     <button
                         type="button"
                         onClick={() => handleSelectGenre(activeGenre)}

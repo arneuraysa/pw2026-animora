@@ -31,6 +31,7 @@ export default function SeasonSection({
                     <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
                         <LayoutGrid className="h-5 w-5" />
                     </span>
+
                     <div>
                         <h2 className="text-xl font-bold text-white sm:text-2xl">
                             Popular This Season
@@ -56,8 +57,8 @@ export default function SeasonSection({
             />
 
             {isLoading ? (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                    {Array.from({ length: 5 }).map((_, i) => (
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+                    {Array.from({ length: 6 }).map((_, i) => (
                         <div
                             key={i}
                             className="aspect-[16/10] animate-pulse rounded-2xl border border-white/10 bg-white/5"
