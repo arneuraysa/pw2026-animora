@@ -204,7 +204,7 @@ export default function RegisterPage() {
                                     Create your account
                                 </h2>
 
-                                <p className="mt-2 whitespace-nowrap text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
+                                <p className="mt-2 whitespace-nowrap text-[clamp(7px,2.4vw,14px)] leading-5 tracking-tight text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
                                     Bergabung dan mulai perjalanan anime-mu bersama AniMora.
                                 </p>
                             </div>

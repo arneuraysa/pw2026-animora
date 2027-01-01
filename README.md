@@ -2,7 +2,7 @@
 Platform Watchlist Anime
 Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi detail anime, mengelola watchlist pribadi, memperbarui status tontonan, memantau progres episode, dan memberikan rating anime.
 - **Tim** : NekoByte
-- **Live** : [URL Vercel]
+- **Live** : https://prakweb2026-animora.vercel.app/
 - **Mentor** : Hikmal Maulana
 
 ## Anggota & Pembagian Fitur
@@ -15,8 +15,8 @@ Animora adalah aplikasi web untuk menjelajahi berbagai anime, melihat informasi 
 | Raflitya Rahman         | 243040095 | Anggota 4               | Watchlist & Rating      |
 
 ## Akun Demo
-- **Admin** : adminanimora@gmail.com / rahasia
-- **User** : akundemo@gmail.com / demo1234
+- **Admin** : adminanimora@gmail.com/rahasia
+- **User** : akundemo@gmail.com/demo1234
 
 ## ERD
 
@@ -94,9 +94,9 @@ Buka `http://localhost:3000` di browser.
 | 2026-12-24 | Farrel | Gemini | Singleton Prisma Client untuk koneksi PostgreSQL di Next.js | `lib/prisma.ts` |
 | 2026-12-24 | Farrel | Gemini | Script seed 10 genre dan 12 data anime beserta relasi many-to-many | `prisma/seed.ts` |
 | 2026-12-24 | Arneu | ChatGPT | Analisis migrasi sistem login demo ke Better Auth | Fitur autentikasi |
-| 2026-12-24 | Arneu | ChatGPT | Perancangan alur Register, Login, Logout, dan role admin/user | Fitur autentikasi dan otorisasi |
+| 2026-12-24 | Arneu | ChatGPT | Perancangan alur Register, Login, Logout, dan pembagian role admin/user | Fitur autentikasi dan otorisasi |
 | 2026-12-25 | Dzaky | Gemini | Pembuatan UI komponen manajemen pengguna dan integrasi ke Prisma | `components/admin/AdminUsersManager.tsx`, `app/admin/users/page.tsx` |
-| 2026-12-25 | Arneu | ChatGPT | Integrasi Login Google dengan Better Auth | `lib/auth.ts`, `app/(auth)/login/page.tsx` |
+| 2026-12-25 | Arneu | ChatGPT | Integrasi Login Google menggunakan Better Auth dan pengujian alur autentikasi | `lib/auth.ts`, `app/(auth)/login/page.tsx` |
 | 2026-12-25 | Arneu | ChatGPT | Konfigurasi Google OAuth dan environment variable | `.env.example` |
 | 2026-12-25 | Raflitya | Gemini | Definisi tipe data serta helper Prisma untuk watchlist pribadi, rating anime, dan sinkronisasi data Jikan | `types/watchlist.ts`, `lib/watchlist.ts` |
 | 2026-12-25 | Raflitya | Gemini | REST API endpoint watchlist (`GET`, `POST`, `PATCH`, `DELETE`) dan rating (`GET`, `POST`, `DELETE`) dengan proteksi session & kepemilikan user | `app/api/watchlist/route.ts`, `app/api/watchlist/[id]/route.ts`, `app/api/ratings/route.ts` |
