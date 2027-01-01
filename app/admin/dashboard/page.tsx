@@ -52,7 +52,6 @@ export default async function AdminDashboardPage() {
 
     return (
         <div className="space-y-8">
-            {/* Header */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
@@ -78,7 +77,6 @@ export default async function AdminDashboardPage() {
                 </Link>
             </div>
 
-            {/* Summary Cards (ADM-02) */}
             <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
                 {summaryCards.map((card) => {
                     const Icon = card.icon;
@@ -109,7 +107,6 @@ export default async function AdminDashboardPage() {
             </section>
 
             <div className="grid gap-6 lg:grid-cols-5">
-                {/* Distribusi Genre */}
                 <section className="min-w-0 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-6 lg:col-span-2">
                     <div className="flex items-center justify-between">
                         <h2 className="text-base font-bold text-white">
@@ -147,7 +144,6 @@ export default async function AdminDashboardPage() {
                     </div>
                 </section>
 
-                {/* Daftar Anime Terbaru */}
                 <section className="min-w-0 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-6 lg:col-span-3">
                     <div className="flex items-center justify-between">
                         <h2 className="text-base font-bold text-white">

@@ -46,7 +46,6 @@ export default function AdminAnimeManager({
 
     return (
         <div className="space-y-6">
-            {/* Filter & Search Bar */}
             <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-1 flex-col gap-3 sm:flex-row">
                     <div className="relative flex-1">
@@ -96,7 +95,6 @@ export default function AdminAnimeManager({
                 </Link>
             </div>
 
-            {/* Daftar Mobile (Card) */}
             <div className="space-y-3 md:hidden">
                 {filteredAnimes.length === 0 ? (
                     <div className="rounded-2xl border border-white/10 bg-[#0d1426] px-4 py-10 text-center text-sm text-slate-400">
@@ -177,7 +175,6 @@ export default function AdminAnimeManager({
                 )}
             </div>
 
-            {/* Tabel Data Anime (Desktop/Tablet) */}
             <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426] md:block">
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[720px] text-left text-sm">

@@ -68,7 +68,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
     const renderNav = (onNavigate?: () => void) => (
         <div className="flex h-full flex-col justify-between p-4">
             <div className="space-y-6">
-                {/* Brand */}
                 <Link
                     href="/admin/dashboard"
                     onClick={onNavigate}
@@ -93,7 +92,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                     </div>
                 </Link>
 
-                {/* Role badge */}
                 <div className="rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2.5 text-xs text-blue-300">
                     <div className="flex items-center gap-2 font-semibold">
                         <ShieldCheck className="h-4 w-4 shrink-0 text-blue-400" />
@@ -104,7 +102,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                     </p>
                 </div>
 
-                {/* Menu */}
                 <nav className="space-y-1">
                     {adminNavItems.map((item) => {
                         const Icon = item.icon;
@@ -157,7 +154,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
 
     return (
         <>
-            {/* Mobile Topbar */}
             <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#080d1a]/95 px-4 py-3 backdrop-blur-md lg:hidden">
                 <Link href="/admin/dashboard" className="flex items-center gap-2">
                     <div className="relative h-8 w-8 shrink-0">
@@ -188,7 +184,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                 </button>
             </div>
 
-            {/* Mobile Drawer */}
             {mobileOpen && (
                 <div className="fixed inset-0 z-50 flex lg:hidden">
                     <div
@@ -201,7 +196,6 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                 </div>
             )}
 
-            {/* Desktop Sidebar */}
             <aside className="hidden w-64 shrink-0 border-r border-white/10 bg-[#0d1426] lg:block">
                 <div className="sticky top-0 h-screen">{renderNav()}</div>
             </aside>

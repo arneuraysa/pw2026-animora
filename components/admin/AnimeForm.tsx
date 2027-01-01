@@ -137,7 +137,6 @@ export default function AnimeForm({
             )}
 
             <div className="grid gap-6 lg:grid-cols-3">
-                {/* Kolom Form Utama */}
                 <div className="space-y-5 rounded-2xl border border-white/10 bg-[#0d1426] p-6 lg:col-span-2">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
@@ -382,7 +381,6 @@ export default function AnimeForm({
                     </div>
                 </div>
 
-                {/* Kolom Preview Poster */}
                 <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0d1426] p-6">
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">
                         Preview Poster

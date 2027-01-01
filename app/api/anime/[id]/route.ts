@@ -12,10 +12,6 @@ type RouteContext = {
     params: Promise<{ id: string }>;
 };
 
-/**
- * GET /api/anime/[id]
- * Mengambil detail satu anime berdasarkan ID.
- */
 export async function GET(_request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const anime = await getAdminAnimeById(id);
@@ -30,10 +26,6 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     return NextResponse.json({ data: anime }, { status: 200 });
 }
 
-/**
- * PATCH /api/anime/[id]
- * Memperbarui sebagian atau seluruh data anime berdasarkan ID (khusus ADMIN).
- */
 export async function PATCH(request: NextRequest, context: RouteContext) {
     const session = await getServerSession();
     if (!session) {
@@ -95,10 +87,6 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 }
 
-/**
- * DELETE /api/anime/[id]
- * Menghapus data anime berdasarkan ID (khusus ADMIN).
- */
 export async function DELETE(_request: NextRequest, context: RouteContext) {
     const session = await getServerSession();
     if (!session) {
