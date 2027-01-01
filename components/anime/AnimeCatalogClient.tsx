@@ -68,6 +68,7 @@ export default function AnimeCatalogClient({
         const nextPage = overrides.page !== undefined ? overrides.page : 1;
 
         const params = new URLSearchParams();
+
         if (nextQ.trim()) params.set("q", nextQ.trim());
         if (nextGenre && nextGenre !== "all") params.set("genre", nextGenre);
         if (nextSort && nextSort !== "popularity") params.set("sort", nextSort);
@@ -76,6 +77,7 @@ export default function AnimeCatalogClient({
         if (nextPage > 1) params.set("page", String(nextPage));
 
         const qs = params.toString();
+
         startTransition(() => {
             router.push(qs ? `/anime?${qs}` : "/anime");
         });
@@ -98,6 +100,7 @@ export default function AnimeCatalogClient({
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/20 text-blue-400">
                         <Compass className="h-5 w-5" />
                     </span>
+
                     <div>
                         <h1 className="text-2xl font-bold text-white sm:text-3xl">
                             {query
@@ -106,6 +109,7 @@ export default function AnimeCatalogClient({
                                   ? `Anime Genre ${activeGenreLabel}`
                                   : "Daftar Anime"}
                         </h1>
+
                         <p className="text-sm text-slate-400">
                             Jelajahi katalog anime berdasarkan judul, genre, tipe, atau
                             status tayang.
@@ -140,19 +144,20 @@ export default function AnimeCatalogClient({
 
             <SearchBar initialQuery={query} />
 
-            <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            {/* Filter dan Urutkan */}
+            <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
                     <SlidersHorizontal className="h-4 w-4 text-blue-400" />
                     Filter & Urutkan
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex w-full flex-nowrap items-center gap-1 sm:w-auto sm:flex-wrap sm:gap-2.5">
                     <select
                         aria-label="Urutkan anime"
                         value={sort}
                         disabled={isPending}
                         onChange={(e) => updateFilters({ sort: e.target.value })}
-                        className="rounded-xl border border-white/10 bg-[#080d1a] px-3 py-2 text-xs font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:text-sm"
+                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#080d1a] px-1.5 py-2 text-[10px] font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:flex-none sm:px-3 sm:text-sm"
                     >
                         {ANIME_SORT_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -166,7 +171,7 @@ export default function AnimeCatalogClient({
                         value={type}
                         disabled={isPending}
                         onChange={(e) => updateFilters({ type: e.target.value })}
-                        className="rounded-xl border border-white/10 bg-[#080d1a] px-3 py-2 text-xs font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:text-sm"
+                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#080d1a] px-1.5 py-2 text-[10px] font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:flex-none sm:px-3 sm:text-sm"
                     >
                         {ANIME_TYPE_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -180,7 +185,7 @@ export default function AnimeCatalogClient({
                         value={status}
                         disabled={isPending}
                         onChange={(e) => updateFilters({ status: e.target.value })}
-                        className="rounded-xl border border-white/10 bg-[#080d1a] px-3 py-2 text-xs font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:text-sm"
+                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#080d1a] px-1.5 py-2 text-[10px] font-medium text-white outline-none focus:border-blue-500 disabled:opacity-60 sm:flex-none sm:px-3 sm:text-sm"
                     >
                         {ANIME_STATUS_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -194,7 +199,7 @@ export default function AnimeCatalogClient({
                             type="button"
                             disabled={isPending}
                             onClick={() => startTransition(() => router.push("/anime"))}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white disabled:opacity-60"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-2 text-[10px] font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white disabled:opacity-60 sm:px-3 sm:text-xs"
                         >
                             <RotateCcw className="h-3.5 w-3.5" />
                             Reset
@@ -223,20 +228,22 @@ export default function AnimeCatalogClient({
                 />
             </div>
 
+            {/* Pagination */}
             {pagination && pagination.last_visible_page > 1 && (
-                <div className="flex items-center justify-center gap-3 pt-4">
+                <div className="flex items-center justify-center gap-1.5 pt-4 sm:gap-3">
                     <button
                         type="button"
                         disabled={page <= 1 || isPending}
                         onClick={() => updateFilters({ page: page - 1 })}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0d1426] px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-[#0d1426] px-1.5 py-2 text-[10px] font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-1 sm:px-4 sm:text-sm"
                     >
                         <ChevronLeft className="h-4 w-4" />
                         Sebelumnya
                     </button>
 
-                    <span className="text-sm text-slate-400">
-                        Halaman <span className="font-semibold text-white">{page}</span>{" "}
+                    <span className="shrink-0 whitespace-nowrap text-[11px] text-slate-400 sm:text-sm">
+                        Halaman{" "}
+                        <span className="font-semibold text-white">{page}</span>{" "}
                         dari{" "}
                         <span className="font-semibold text-white">
                             {pagination.last_visible_page}
@@ -247,7 +254,7 @@ export default function AnimeCatalogClient({
                         type="button"
                         disabled={!pagination.has_next_page || isPending}
                         onClick={() => updateFilters({ page: page + 1 })}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0d1426] px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-[#0d1426] px-1.5 py-2 text-[10px] font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4 sm:text-sm"
                     >
                         Berikutnya
                         <ChevronRight className="h-4 w-4" />

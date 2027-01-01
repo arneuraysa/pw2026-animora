@@ -336,7 +336,7 @@ export default function AnimeForm({
                         <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-300">
                             Genre * (pilih minimal 1)
                         </label>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="grid w-full min-w-0 grid-cols-3 gap-2 md:grid-cols-5">
                             {genres.map((genre) => {
                                 const active = selectedGenres.includes(genre.id);
                                 return (
@@ -344,7 +344,7 @@ export default function AnimeForm({
                                         key={genre.id}
                                         type="button"
                                         onClick={() => toggleGenre(genre.id)}
-                                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                                        className={`w-full min-w-0 rounded-full px-1 py-2 text-[10px] font-medium transition sm:text-xs md:px-2 md:text-xs ${
                                             active
                                                 ? "bg-blue-600 text-white shadow-sm shadow-blue-600/30"
                                                 : "border border-white/10 bg-[#080d1a] text-slate-300 hover:bg-white/10"

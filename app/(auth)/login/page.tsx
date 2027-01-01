@@ -219,7 +219,7 @@ function LoginFormContent() {
                                     <span className="text-blue-400">Mora</span>
                                 </h2>
 
-                                <p className="mt-2 text-xs leading-5 text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
+                                <p className="mt-2 whitespace-nowrap text-[clamp(7px,2.4vw,14px)] leading-5 tracking-tight text-slate-200 sm:text-xs md:mt-2 lg:mt-3 lg:text-sm lg:leading-6">
                                     Masuk dan temukan kembali semua anime yang kamu sukai.
                                 </p>
                             </div>
