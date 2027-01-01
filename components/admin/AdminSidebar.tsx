@@ -140,6 +140,7 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                     <ArrowLeft className="h-4 w-4" />
                     Kembali ke Publik
                 </Link>
+
                 <button
                     type="button"
                     onClick={handleLogout}
@@ -154,50 +155,89 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
 
     return (
         <>
-            <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-[#080d1a]/95 px-4 py-3 backdrop-blur-md lg:hidden">
-                <Link href="/admin/dashboard" className="flex items-center gap-2">
-                    <div className="relative h-8 w-8 shrink-0">
-                        <Image
-                            src="/images/Logo_Animora.PNG"
-                            alt="Logo AniMora"
-                            fill
-                            sizes="32px"
-                            className="object-contain"
-                        />
-                    </div>
-                    <span className="text-sm font-bold text-white">
-                        Ani<span className="text-blue-400">Mora</span> Admin
-                    </span>
-                </Link>
+            {/* Header khusus HP */}
+            <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080d1a]/95 backdrop-blur-md md:hidden">
+                <div className="flex items-center justify-between px-4 py-3">
+                    <Link
+                        href="/admin/dashboard"
+                        className="flex items-center gap-2"
+                    >
+                        <div className="relative h-8 w-8 shrink-0">
+                            <Image
+                                src="/images/Logo_Animora.PNG"
+                                alt="Logo AniMora"
+                                fill
+                                sizes="32px"
+                                className="object-contain"
+                            />
+                        </div>
 
-                <button
-                    type="button"
-                    onClick={() => setMobileOpen((prev) => !prev)}
-                    aria-label="Toggle menu admin"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
-                >
-                    {mobileOpen ? (
-                        <X className="h-5 w-5" />
-                    ) : (
-                        <Menu className="h-5 w-5" />
-                    )}
-                </button>
-            </div>
+                        <span className="text-sm font-bold text-white">
+                            Ani<span className="text-blue-400">Mora</span> Admin
+                        </span>
+                    </Link>
 
+                    <button
+                        type="button"
+                        onClick={() => setMobileOpen((prev) => !prev)}
+                        aria-label="Toggle menu admin"
+                        aria-expanded={mobileOpen}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+                    >
+                        {mobileOpen ? (
+                            <X className="h-5 w-5" />
+                        ) : (
+                            <Menu className="h-5 w-5" />
+                        )}
+                    </button>
+                </div>
+            </header>
+
+            {/* Full-screen menu khusus HP */}
             {mobileOpen && (
-                <div className="fixed inset-0 z-50 flex lg:hidden">
-                    <div
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-                        onClick={() => setMobileOpen(false)}
-                    />
-                    <aside className="relative z-10 w-64 border-r border-white/10 bg-[#0d1426]">
+                <div className="fixed inset-0 z-50 flex flex-col bg-[#080d1a] md:hidden">
+                    {/* Header menu */}
+                    <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
+                        <Link
+                            href="/admin/dashboard"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center gap-2"
+                        >
+                            <div className="relative h-8 w-8 shrink-0">
+                                <Image
+                                    src="/images/Logo_Animora.PNG"
+                                    alt="Logo AniMora"
+                                    fill
+                                    sizes="32px"
+                                    className="object-contain"
+                                />
+                            </div>
+
+                            <span className="text-sm font-bold text-white">
+                                Ani<span className="text-blue-400">Mora</span> Admin
+                            </span>
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileOpen(false)}
+                            aria-label="Tutup menu admin"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/10"
+                        >
+                            <X className="h-5 w-5" />
+                        </button>
+                    </div>
+
+                    {/* Isi menu */}
+                    <div className="min-h-0 flex-1 overflow-y-auto bg-[#0d1426]">
                         {renderNav(() => setMobileOpen(false))}
-                    </aside>
+                    </div>
                 </div>
             )}
 
-            <aside className="hidden w-64 shrink-0 border-r border-white/10 bg-[#0d1426] lg:block">
-                <div className="sticky top-0 h-screen">{renderNav()}</div>
+            {/* Sidebar tetap untuk tablet dan laptop */}
+            <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 overflow-y-auto border-r border-white/10 bg-[#0d1426] md:block">
+                {renderNav()}
             </aside>
         </>
     );
