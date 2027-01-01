@@ -224,7 +224,7 @@ export default function WatchlistManager({
 
             {/* Filter dan Pencarian */}
             <section className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-2 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
-                <div className="grid w-full grid-cols-5 gap-1">
+                <div className="grid w-full min-w-0 grid-cols-5 gap-1">
                     {FILTER_TABS.map((tab) => {
                         const count =
                             tab.value === "all"
@@ -238,13 +238,15 @@ export default function WatchlistManager({
                                 key={tab.value}
                                 type="button"
                                 onClick={() => setStatusFilter(tab.value)}
-                                className={`flex min-w-0 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-0.5 py-2 text-[8px] font-semibold leading-none transition sm:gap-1 sm:px-2 sm:text-xs ${
+                                className={`flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-2 text-[8px] font-semibold leading-tight transition sm:min-h-0 sm:flex-row sm:gap-1 sm:px-2 sm:text-xs sm:leading-none ${
                                     isActive
                                         ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
                                         : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
                                 }`}
                             >
-                                <span>{tab.label}</span>
+                                <span className="min-w-0 text-center sm:whitespace-nowrap">
+                                    {tab.label}
+                                </span>
 
                                 <span
                                     className={`shrink-0 rounded-full px-1 py-0.5 text-[7px] sm:text-[10px] ${
