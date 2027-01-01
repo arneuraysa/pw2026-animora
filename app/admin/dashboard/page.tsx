@@ -54,15 +54,15 @@ export default async function AdminDashboardPage() {
         <div className="space-y-8">
             {/* Header */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
+                <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
                         <LayoutDashboard className="h-5 w-5" />
                     </span>
-                    <div>
-                        <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                    <div className="min-w-0">
+                        <h1 className="text-xl font-bold text-white sm:text-3xl">
                             Dashboard Admin
                         </h1>
-                        <p className="text-sm text-slate-400">
+                        <p className="text-xs text-slate-400 sm:text-sm">
                             Ringkasan data anime, distribusi genre, dan aktivitas
                             terbaru.
                         </p>
@@ -79,13 +79,13 @@ export default async function AdminDashboardPage() {
             </div>
 
             {/* Summary Cards (ADM-02) */}
-            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
                 {summaryCards.map((card) => {
                     const Icon = card.icon;
                     return (
                         <div
                             key={card.label}
-                            className="rounded-2xl border border-white/10 bg-[#0d1426] p-5"
+                            className="min-w-0 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-5"
                         >
                             <div className="flex items-center justify-between">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -110,7 +110,7 @@ export default async function AdminDashboardPage() {
 
             <div className="grid gap-6 lg:grid-cols-5">
                 {/* Distribusi Genre */}
-                <section className="rounded-2xl border border-white/10 bg-[#0d1426] p-6 lg:col-span-2">
+                <section className="min-w-0 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-6 lg:col-span-2">
                     <div className="flex items-center justify-between">
                         <h2 className="text-base font-bold text-white">
                             Statistik Genre
@@ -148,7 +148,7 @@ export default async function AdminDashboardPage() {
                 </section>
 
                 {/* Daftar Anime Terbaru */}
-                <section className="rounded-2xl border border-white/10 bg-[#0d1426] p-6 lg:col-span-3">
+                <section className="min-w-0 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-6 lg:col-span-3">
                     <div className="flex items-center justify-between">
                         <h2 className="text-base font-bold text-white">
                             Anime Terbaru Diperbarui

@@ -28,18 +28,18 @@ export default async function AdminGenresPage() {
                 {genres.map((genre) => (
                     <div
                         key={genre.id}
-                        className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0d1426] p-5"
+                        className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0d1426] p-4 sm:p-5"
                     >
-                        <div>
-                            <h2 className="text-base font-bold text-white">
+                        <div className="min-w-0 flex-1">
+                            <h2 className="truncate text-base font-bold text-white">
                                 {genre.name}
                             </h2>
-                            <p className="mt-0.5 text-xs text-slate-400">
+                            <p className="mt-0.5 truncate text-xs text-slate-400">
                                 Slug: {genre.slug} • ID: {genre.id}
                             </p>
                         </div>
 
-                        <div className="text-right">
+                        <div className="shrink-0 text-right">
                             <p className="text-xl font-extrabold text-blue-400">
                                 {genre.animeCount}
                             </p>
