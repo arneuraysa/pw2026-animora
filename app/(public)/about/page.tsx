@@ -143,7 +143,7 @@ export default function AboutPage() {
             <section>
                 <div className="mb-3 sm:mb-4">
                     <h2 className="text-lg font-bold text-white sm:text-xl">
-                        Fitur AniMora
+                        Fitur Ani<span className="text-blue-400">Mora</span>
                     </h2>
                 </div>
 

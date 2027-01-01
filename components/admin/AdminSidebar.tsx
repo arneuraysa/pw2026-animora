@@ -71,7 +71,7 @@ export default function AdminSidebar({ user }: { user: SessionUser }) {
                 <Link
                     href="/admin/dashboard"
                     onClick={onNavigate}
-                    className="flex items-center gap-2.5 px-2"
+                    className="hidden items-center gap-2.5 px-2 md:flex"
                 >
                     <div className="relative h-9 w-9 shrink-0">
                         <Image

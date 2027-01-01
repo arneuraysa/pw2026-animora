@@ -37,9 +37,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
 
     useEffect(() => {
         const trimmed = debouncedQuery.trim();
-        if (trimmed.length < 2) {
-            return;
-        }
+        if (trimmed.length < 2) return;
 
         const controller = new AbortController();
 
@@ -47,17 +45,20 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
             setIsLoading(true);
             setError(null);
             setActiveIndex(-1);
+
             try {
                 const res = await fetch(
                     `/api/catalog?q=${encodeURIComponent(trimmed)}&limit=6`,
                     { signal: controller.signal }
                 );
+
                 if (!res.ok) {
                     setResults([]);
                     setIsFallback(false);
                     setError("Gagal memuat hasil pencarian. Silakan coba lagi.");
                     return;
                 }
+
                 const json = (await res.json()) as CatalogListResponse<Anime>;
                 setResults(json.data ?? []);
                 setIsFallback(json.source === "fallback");
@@ -88,6 +89,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
                 setActiveIndex(-1);
             }
         }
+
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
@@ -96,6 +98,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
+
         if (showDropdown && activeIndex >= 0 && results[activeIndex]) {
             setIsOpen(false);
             router.push(`/anime/${results[activeIndex].mal_id}`);
@@ -105,6 +108,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
         const trimmed = query.trim();
         setIsOpen(false);
         setActiveIndex(-1);
+
         if (trimmed) {
             router.push(`/anime?q=${encodeURIComponent(trimmed)}`);
         } else {
@@ -128,7 +132,9 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
             setActiveIndex((prev) => (prev + 1) % results.length);
         } else if (e.key === "ArrowUp") {
             e.preventDefault();
-            setActiveIndex((prev) => (prev <= 0 ? results.length - 1 : prev - 1));
+            setActiveIndex((prev) =>
+                prev <= 0 ? results.length - 1 : prev - 1
+            );
         }
     }
 
@@ -143,12 +149,13 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
     }
 
     return (
-        <div ref={wrapperRef} className="relative w-full">
+        <div ref={wrapperRef} className="relative w-full min-w-0">
             <form
                 onSubmit={handleSubmit}
-                className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1426] p-1.5 pl-4 shadow-lg transition focus-within:border-blue-500/60"
+                className="flex min-w-0 items-center gap-1 rounded-full border border-white/10 bg-[#0d1426] p-1.5 pl-3 shadow-lg transition focus-within:border-blue-500/60 sm:gap-2 sm:pl-4"
             >
                 <Search className="h-4 w-4 shrink-0 text-slate-400" />
+
                 <input
                     ref={inputRef}
                     type="text"
@@ -167,6 +174,7 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
                         setQuery(nextValue);
                         setIsOpen(true);
                         setActiveIndex(-1);
+
                         if (nextValue.trim().length < 2) {
                             setResults([]);
                             setError(null);
@@ -177,18 +185,20 @@ export default function SearchBar({ initialQuery = "" }: SearchBarProps) {
                     onFocus={() => setIsOpen(true)}
                     onKeyDown={handleKeyDown}
                     placeholder="Cari anime favoritmu... (min. 2 huruf)"
-                    className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-[11px] placeholder:text-slate-400 focus:outline-none sm:placeholder:text-sm"
                 />
+
                 {query && (
                     <button
                         type="button"
                         onClick={handleClear}
                         aria-label="Hapus pencarian"
-                        className="rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                        className="shrink-0 rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
                     >
                         <X className="h-4 w-4" />
                     </button>
                 )}
+
                 <button
                     type="submit"
                     className="shrink-0 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
