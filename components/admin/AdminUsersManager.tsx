@@ -150,7 +150,7 @@ export default function AdminUsersManager({
 
     return (
         <div className="space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <div className="rounded-2xl border border-white/10 bg-[#0d1426] p-4">
                     <div className="flex items-center justify-between text-xs text-slate-400">
                         <span>Total Pengguna</span>
@@ -232,7 +232,108 @@ export default function AdminUsersManager({
                 </select>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426]">
+            <div className="space-y-3 md:hidden">
+                {filteredUsers.length === 0 ? (
+                    <div className="rounded-2xl border border-white/10 bg-[#0d1426] px-4 py-10 text-center text-sm text-slate-400">
+                        Tidak ada pengguna yang sesuai dengan pencarian.
+                    </div>
+                ) : (
+                    filteredUsers.map((user) => {
+                        const isSelf = user.id === currentUserId;
+                        const isBusy = busyUserId === user.id;
+
+                        return (
+                            <div
+                                key={user.id}
+                                className="space-y-3 rounded-2xl border border-white/10 bg-[#0d1426] p-4"
+                            >
+                                <div className="flex items-center gap-3">
+                                    {user.image ? (
+                                        <img
+                                            src={user.image}
+                                            alt={user.name}
+                                            className="h-10 w-10 shrink-0 rounded-full border border-white/10 object-cover"
+                                        />
+                                    ) : (
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-blue-600/20 text-xs font-bold text-blue-300">
+                                            {user.name.charAt(0).toUpperCase()}
+                                        </div>
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-2">
+                                            <p className="truncate font-semibold text-white">
+                                                {user.name}
+                                            </p>
+                                            {isSelf && (
+                                                <span className="shrink-0 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                                                    Anda
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="truncate text-xs text-slate-400">
+                                            {user.email}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                                    {user.emailVerified ? (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-300">
+                                            <CheckCircle2 className="h-3.5 w-3.5" />
+                                            Verified
+                                        </span>
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/15 px-2.5 py-1 font-medium text-slate-400">
+                                            <Clock className="h-3.5 w-3.5" />
+                                            Belum
+                                        </span>
+                                    )}
+                                    <span className="text-slate-400">
+                                        {user._count.watchlists} watchlist •{" "}
+                                        {user._count.ratings} rating
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                                    <select
+                                        value={user.role}
+                                        disabled={isSelf || isBusy}
+                                        onChange={(e) =>
+                                            handleRoleChange(
+                                                user.id,
+                                                e.target.value as
+                                                    | "admin"
+                                                    | "user"
+                                            )
+                                        }
+                                        aria-label={`Ubah role ${user.name}`}
+                                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold outline-none transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                                            user.role === "admin"
+                                                ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                                                : "border-white/10 bg-[#080d1a] text-slate-200"
+                                        }`}
+                                    >
+                                        <option value="user">user</option>
+                                        <option value="admin">admin</option>
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        disabled={isSelf || isBusy}
+                                        onClick={() => handleDeleteUser(user)}
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+                                    >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    })
+                )}
+            </div>
+
+            <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426] md:block">
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="border-b border-white/10 bg-[#080d1a]/60 text-xs uppercase tracking-wider text-slate-400">

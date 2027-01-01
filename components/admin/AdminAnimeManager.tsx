@@ -96,8 +96,89 @@ export default function AdminAnimeManager({
                 </Link>
             </div>
 
-            {/* Tabel Data Anime */}
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426]">
+            {/* Daftar Mobile (Card) */}
+            <div className="space-y-3 md:hidden">
+                {filteredAnimes.length === 0 ? (
+                    <div className="rounded-2xl border border-white/10 bg-[#0d1426] px-4 py-10 text-center text-sm text-slate-400">
+                        Tidak ada anime yang cocok dengan filter pencarian.
+                    </div>
+                ) : (
+                    filteredAnimes.map((anime) => (
+                        <div
+                            key={anime.id}
+                            className="space-y-3 rounded-2xl border border-white/10 bg-[#0d1426] p-4"
+                        >
+                            <div className="flex items-start gap-3">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={anime.imageUrl}
+                                    alt={anime.title}
+                                    className="h-16 w-12 shrink-0 rounded-lg border border-white/10 object-cover"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <p className="truncate font-semibold text-white">
+                                        {anime.title}
+                                    </p>
+                                    <p className="truncate text-xs text-slate-400">
+                                        {anime.studio ?? "-"}
+                                        {anime.year ? ` • ${anime.year}` : ""}
+                                    </p>
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                                        <span className="text-slate-300">
+                                            {anime.type} •{" "}
+                                            {anime.episodes ?? "?"} Eps
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
+                                            <Star className="h-3.5 w-3.5 fill-current" />
+                                            {anime.score ?? "-"}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span
+                                    className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                                        anime.status === "Currently Airing"
+                                            ? "bg-emerald-500/15 text-emerald-400"
+                                            : anime.status === "Finished Airing"
+                                              ? "bg-blue-500/15 text-blue-400"
+                                              : "bg-amber-500/15 text-amber-400"
+                                    }`}
+                                >
+                                    {anime.status}
+                                </span>
+                                {anime.genres.slice(0, 2).map((g) => (
+                                    <span
+                                        key={g.id}
+                                        className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-slate-300"
+                                    >
+                                        {g.name}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div className="flex items-center justify-end gap-2 border-t border-white/10 pt-3">
+                                <Link
+                                    href={`/admin/anime/${anime.id}/edit`}
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
+                                >
+                                    <Edit3 className="h-3.5 w-3.5" />
+                                    Edit
+                                </Link>
+                                <DeleteAnimeButton
+                                    animeId={anime.id}
+                                    animeTitle={anime.title}
+                                    onDeleted={handleDeleted}
+                                />
+                            </div>
+                        </div>
+                    ))
+                )}
+            </div>
+
+            {/* Tabel Data Anime (Desktop/Tablet) */}
+            <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-[#0d1426] md:block">
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="border-b border-white/10 bg-[#080d1a]/60 text-xs uppercase tracking-wider text-slate-400">
