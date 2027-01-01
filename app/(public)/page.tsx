@@ -46,8 +46,8 @@ export const metadata: Metadata = {
 export default async function HomePage() {
     const [featuredRes, trendingRes, seasonalRes] = await Promise.allSettled([
         fetchFeaturedAnime(3),
-        fetchTrendingAnime(5),
-        fetchSeasonalAnime(5),
+        fetchTrendingAnime(6),
+        fetchSeasonalAnime(6),
     ]);
 
     const featured =
