@@ -84,8 +84,8 @@ export default function RegisterPage() {
             const { error: googleError } =
                 await authClient.signIn.social({
                     provider: "google",
-                    requestSignUp: true,
-                    callbackURL: "/google-register-complete",
+                    callbackURL: "/",
+                    errorCallbackURL: "/register?googleError=failed",
                 });
 
             if (googleError) {

@@ -15,12 +15,18 @@ export const auth = betterAuth({
         autoSignIn: false,
     },
 
-    // Login menggunakan akun Google
+    // Pengaturan pengaitan akun
+    account: {
+        accountLinking: {
+            enabled: true,
+        },
+    },
+
+    // Login dan pendaftaran otomatis menggunakan Google
     socialProviders: {
         google: {
             clientId: process.env.GOOGLE_CLIENT_ID as string,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-            disableImplicitSignUp: true,
         },
     },
 
