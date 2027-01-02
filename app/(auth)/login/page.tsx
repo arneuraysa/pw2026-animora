@@ -29,7 +29,7 @@ function LoginFormContent() {
         searchParams.get("googleError") === "unregistered"
             ? "Akun Google belum terdaftar. Silakan daftar terlebih dahulu."
             : searchParams.get("googleError") === "failed"
-                ? "Login Google gagal. Silakan coba lagi atau daftar akun terlebih dahulu."
+                ? "Login Google gagal. Silakan coba lagi."
                 : null
     );
 
@@ -91,26 +91,19 @@ function LoginFormContent() {
         }
     }
 
+    // LOGIN GOOGLE
+    // Akun lama masuk, akun baru otomatis dibuat oleh Better Auth.
     async function handleGoogleLogin() {
         setError(null);
         setSuccess(null);
         setLoading(true);
 
         try {
-            const { error: googleError } =
-                await authClient.signIn.social({
-                    provider: "google",
-                    callbackURL: redirectParam || "/",
-                    errorCallbackURL: "/login?googleError=failed",
-                });
-
-            if (googleError) {
-                setError(
-                    googleError.message ||
-                    "Akun Google belum dapat digunakan. Silakan coba lagi atau daftar terlebih dahulu."
-                );
-                setLoading(false);
-            }
+            await authClient.signIn.social({
+                provider: "google",
+                callbackURL: redirectParam || "/",
+                errorCallbackURL: "/login?googleError=failed",
+            });
         } catch (err) {
             setError(
                 err instanceof Error
