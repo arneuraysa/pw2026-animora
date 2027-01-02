@@ -70,7 +70,7 @@ export default function GenreFilter({
     }
 
     return (
-        <div className="grid w-full grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2 lg:grid-cols-12 lg:gap-2">
+        <div className="grid w-full grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2 lg:grid-cols-12 lg:gap-1.5">
             {POPULAR_GENRES.map((genre) => {
                 const Icon = genreIcons[genre.id] ?? LayoutGrid;
                 const isActive = activeGenre === genre.id;
@@ -81,14 +81,16 @@ export default function GenreFilter({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => handleSelect(genre.id)}
-                        className={`flex min-w-0 items-center justify-center gap-1 rounded-xl border px-1 py-2 text-[10px] font-semibold leading-tight transition sm:gap-1 sm:px-1 sm:text-[10px] lg:gap-1 lg:px-1 lg:text-xs ${
+                        className={`flex min-w-0 w-full items-center justify-center gap-0.5 rounded-xl border px-0.5 py-2 text-[10px] font-semibold leading-tight transition sm:gap-1 sm:px-1 sm:text-[10px] lg:gap-0.5 lg:px-0.5 lg:text-[9px] ${
                             isActive
                                 ? "border-blue-500 bg-blue-600 text-white shadow-md shadow-blue-600/30"
                                 : "border-white/10 bg-[#0d1426] text-slate-300 hover:border-blue-500/40 hover:bg-white/10 hover:text-white"
                         }`}
                     >
-                        <Icon className="h-3 w-3 shrink-0" />
-                        <span className="truncate">{genre.label}</span>
+                        <Icon className="h-3 w-3 shrink-0 lg:h-2.5 lg:w-2.5" />
+                        <span className="whitespace-nowrap">
+                            {genre.label}
+                        </span>
                     </button>
                 );
             })}
